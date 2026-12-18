@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معهد درة الخليج المتوسط — بوابة اختبارات المراجعة الإلكترونية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #168fa1;
+      --primary-dark: #0f6f7e;
+      --primary-light: #e6f4f6;
+      --secondary: #23272a;
+      --secondary-soft: #3a4146;
+      --bg: #f4f8f9;
+      --surface: #ffffff;
+      --border: #d8e5e8;
+      --text: #1c2427;
+      --muted: #5a6a70;
+      --correct: #16a34a;
+      --correct-bg: #ecfdf5;
+      --wrong: #dc2626;
+      --wrong-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --partial: #0284c7;
+      --partial-bg: #f0f9ff;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 18px rgba(35, 39, 42, 0.06);
+      --shadow-md: 0 8px 26px rgba(22, 143, 161, 0.14);
+      --font: 'Tajawal', 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* تنسيق الأكواد والوسوم الإنجليزية داخل النص العربي */
+    .ltr-code {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #e9f2f4;
+      color: var(--secondary);
+      border: 1px solid #cfe0e4;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 6px;
+      line-height: 1.5;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    /* الشعار */
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+    .institute-logo {
+      height: 58px;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      direction: rtl;
+    }
+    .logo-fallback svg {
+      height: 50px;
+      width: 50px;
+      flex-shrink: 0;
+    }
+    .logo-fallback-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: right;
+    }
+    .logo-fallback-text strong {
+      font-size: 1rem;
+      color: var(--secondary);
+      font-weight: 800;
+    }
+    .logo-fallback-text span {
+      font-size: 0.72rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* الهيدر الرئيسي */
+    .portal-header {
+      background: linear-gradient(135deg, var(--secondary) 0%, #1b363d 48%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 26px 0 32px;
+      border-bottom: 4px solid var(--primary);
+    }
+    .portal-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .brand-title p {
+      margin: 4px 0 0;
+      color: #d6eef2;
+      font-size: 0.98rem;
+    }
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    /* الأزرار */
+    button, .btn {
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+      min-height: 44px;
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-secondary:hover:not(:disabled) { background: var(--secondary-soft); }
+    .btn-outline {
+      background: #fff;
+      color: var(--secondary);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-light);
+    }
+    .btn-soft {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #bfe2e7;
+    }
+    .btn-soft:hover:not(:disabled) { background: #d5ecef; }
+    .btn-warn {
+      background: var(--warn-bg);
+      color: #b45309;
+      border-color: #fcd34d;
+    }
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--wrong);
+      border-color: #fecaca;
+    }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--wrong-bg); }
+    .btn-sm { padding: 7px 12px; font-size: 0.85rem; min-height: 36px; }
+
+    /* شبكة المواد */
+    .portal-main { padding: 26px 0 36px; }
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 4px solid var(--primary);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .subject-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .subject-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .subject-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .subject-card h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--secondary);
+      font-weight: 800;
+    }
+    .subject-card .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .subject-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f0f5f6;
+      color: var(--secondary-soft);
+      border: 1px solid var(--border);
+    }
+    .chip-primary { background: var(--primary-light); color: var(--primary-dark); border-color: #bfe2e7; }
+    .chip-ok { background: var(--correct-bg); color: var(--correct); border-color: #bbf7d0; }
+    .chip-warn { background: var(--warn-bg); color: #b45309; border-color: #fde68a; }
+    .subject-status {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 9px 12px;
+      border: 1px dashed var(--border);
+    }
+    .subject-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .portal-note {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* البطاقات العامة */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin: 20px 0;
+    }
+    .setup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .setup-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--secondary);
+    }
+    .field input[type="text"], .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      min-height: 44px;
+    }
+    .field input:focus, .field select:focus, textarea:focus {
+      outline: 2px solid rgba(22, 143, 161, 0.25);
+      border-color: var(--primary);
+    }
+    .option-group-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin: 16px 0 10px;
+      color: var(--secondary);
+    }
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .radio-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+    .radio-card input { margin-top: 4px; accent-color: var(--primary); }
+    .radio-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .radio-card strong { display: block; font-size: 0.94rem; color: var(--secondary); }
+    .radio-card span { font-size: 0.8rem; color: var(--muted); }
+    .switches-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 16px 0;
+      align-items: center;
+    }
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .switch-label input { accent-color: var(--primary); width: 17px; height: 17px; }
+    .setup-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* شاشة الاختبار */
+    .exam-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(35,39,42,0.06);
+      padding: 10px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar-title {
+      font-weight: 800;
+      color: var(--secondary);
+      font-size: 1rem;
+    }
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--secondary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .timer-badge.urgent { background: var(--wrong); }
+    .progress-wrap {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #e1ecef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .progress-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* تخطيط الاختبار مع خريطة التنقل */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      padding: 20px 0 40px;
+      align-items: start;
+    }
+    .exam-layout.list-mode {
+      grid-template-columns: 1fr;
+    }
+    .q-map-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 112px;
+    }
+    .q-map-toggle {
+      width: 100%;
+      justify-content: space-between;
+      background: var(--bg);
+      color: var(--secondary);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: none;
+    }
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .map-btn {
+      min-height: 36px;
+      padding: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 8px;
+      background: #f3f7f8;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .map-btn.answered { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary); }
+    .map-btn.flagged { background: var(--warn-bg); color: #b45309; border-color: var(--warn); }
+    .map-btn.correct { background: var(--correct-bg); color: var(--correct); border-color: var(--correct); }
+    .map-btn.wrong { background: var(--wrong-bg); color: var(--wrong); border-color: var(--wrong); }
+    .map-btn.partial { background: var(--partial-bg); color: var(--partial); border-color: var(--partial); }
+    .map-btn.current { outline: 2px solid var(--secondary); outline-offset: 1px; }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* بطاقة السؤال */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .q-num {
+      font-weight: 800;
+      color: #fff;
+      background: var(--secondary);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 16px;
+      line-height: 1.75;
+    }
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .choice-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: right;
+      background: #f9fbfc;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      margin-bottom: 9px;
+      line-height: 1.5;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .choice-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .choice-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #166534;
+    }
+    .choice-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #991b1b;
+    }
+    .choice-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e5eff2;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .choice-btn.selected .choice-letter { background: var(--primary); color: #fff; }
+    .choice-btn.is-correct .choice-letter { background: var(--correct); color: #fff; }
+    .choice-btn.is-wrong .choice-letter { background: var(--wrong); color: #fff; }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .feedback-correct { background: var(--correct-bg); border-color: #bbf7d0; color: #166534; }
+    .feedback-wrong { background: var(--wrong-bg); border-color: #fecaca; color: #991b1b; }
+    .feedback-model { background: var(--primary-light); border-color: #bfe2e7; color: var(--secondary); }
+    .self-grade-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .sg-btn { min-height: 36px; padding: 6px 12px; font-size: 0.83rem; background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .sg-btn.active-1 { background: var(--correct); color: #fff; border-color: var(--correct); }
+    .sg-btn.active-05 { background: var(--partial); color: #fff; border-color: var(--partial); }
+    .sg-btn.active-0 { background: var(--wrong); color: #fff; border-color: var(--wrong); }
+
+    .q-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* شاشة النتائج */
+    .result-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin: 20px 0;
+    }
+    .ring-box {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-label {
+      position: absolute;
+      text-align: center;
+    }
+    .ring-pct { font-size: 1.9rem; font-weight: 800; color: var(--secondary); line-height: 1.1; }
+    .ring-grade { font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); }
+    .result-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-card strong { display: block; font-size: 1.35rem; color: var(--secondary); margin: 4px 0; }
+    .stat-card span { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .filter-pill {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* نافذة التأكيد وإشعار Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 39, 42, 0.52);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    }
+    .modal-box h3 { margin: 0 0 8px; color: var(--secondary); }
+    .modal-box p { margin: 0 0 18px; color: var(--muted); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 120;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    }
+
+    .print-only-header { display: none; }
+
+    @media (max-width: 900px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .q-map-panel { position: static; order: -1; }
+      .q-map-toggle { display: inline-flex; }
+      .q-map-body.collapsed { display: none; }
+    }
+    @media (max-width: 720px) {
+      .subjects-grid, .form-grid, .breakdown-grid { grid-template-columns: 1fr; }
+      .result-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .result-meta-grid { justify-content: center; }
+      .brand-title h1 { font-size: 1.28rem; }
+      .tf-grid { grid-template-columns: 1fr; }
+      .q-card { padding: 15px; }
+    }
+
+    /* تنسيق الطباعة A4 RTL */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      .no-print, .exam-topbar, .q-map-panel, .filter-bar, .self-grade-row, .toast, .modal-backdrop { display: none !important; }
+      .print-only-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid var(--secondary);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .q-card, .result-hero, .stat-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .container { max-width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================= الشاشة 1: البوابة الرئيسية ========================= -->
+  <div id="view-portal">
+    <header class="portal-header">
+      <div class="container portal-header-inner">
+        <div class="brand-block">
+          <div class="logo-wrap">
+            <img src="logo.jpg" alt="شعار معهد درة الخليج المتوسط" class="institute-logo" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+            <span class="logo-fallback">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M8 62 L32 50 L49 78 L18 78 Z" fill="#23272a"/>
+                <path d="M92 62 L68 50 L51 78 L82 78 Z" fill="#168fa1"/>
+                <path d="M51 74 C60 59 73 48 86 43 L92 55 C76 60 62 68 51 78 Z" fill="#168fa1" opacity="0.82"/>
+                <path d="M49 74 C40 59 27 48 14 43 L8 55 C24 60 38 68 49 78 Z" fill="#23272a" opacity="0.88"/>
+                <path d="M50 8 C50 8 28 35 28 50 C28 62 38 71 50 71 C62 71 72 62 72 50 C72 35 50 8 50 8 Z" fill="#23272a"/>
+                <circle cx="50" cy="30" r="3.4" fill="#fff"/>
+                <path d="M39 43 H59 C61 43 62 44 62 46 V50 C62 52 61 53 59 53 H44 C41 53 39 55 39 57 C39 60 41 62 45 62 H56" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+              </svg>
+              <span class="logo-fallback-text"><strong>درة الخليج</strong><span>المعهد المتوسط</span></span>
+            </span>
+          </div>
+          <div class="brand-title">
+            <h1>معهد درة الخليج المتوسط — بوابة اختبارات المراجعة الإلكترونية</h1>
+            <p>منصة تفاعلية شاملة لمراجعة المواد التخصصية (نموذجان لكل مادة مع تصحيح فوري وتقييم ذاتي)</p>
+          </div>
+        </div>
+        <div class="header-pill">4 مواد • 400 سؤال</div>
+      </div>
+    </header>
+
+    <main class="container portal-main">
+      <div class="subjects-grid" id="subjects-grid"></div>
+      <div class="portal-note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>التقدم والنتائج تُحفظ محلياً داخل متصفحك فقط، والصفحة تعمل أيضاً دون إنترنت.</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================= الشاشة 2: إعداد الاختبار ========================= -->
+  <div id="view-setup" class="hidden">
+    <div class="container" style="padding: 18px 16px 36px;">
+      <div class="panel">
+        <div class="setup-header">
+          <div class="setup-brand">
+            <div class="logo-wrap" style="padding:4px 8px;">
+              <img src="logo.jpg" alt="شعار معهد درة الخليج المتوسط" class="institute-logo" style="height:44px;" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+              <span class="logo-fallback">
+                <svg viewBox="0 0 100 100" style="height:40px;width:40px;" aria-hidden="true">
+                  <path d="M8 62 L32 50 L49 78 L18 78 Z" fill="#23272a"/>
+                  <path d="M92 62 L68 50 L51 78 L82 78 Z" fill="#168fa1"/>
+                  <path d="M50 8 C50 8 28 35 28 50 C28 62 38 71 50 71 C62 71 72 62 72 50 C72 35 50 8 50 8 Z" fill="#23272a"/>
+                  <circle cx="50" cy="30" r="3.4" fill="#fff"/>
+                  <path d="M39 43 H59 C61 43 62 44 62 46 V50 C62 52 61 53 59 53 H44 C41 53 39 55 39 57 C39 60 41 62 45 62 H56" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-fallback-text"><strong>درة الخليج</strong></span>
+              </span>
+            </div>
+            <div>
+              <h2 id="setup-title" style="margin:0;color:var(--secondary);font-size:1.3rem;"></h2>
+              <p id="setup-subtitle" style="margin:2px 0 0;color:var(--muted);font-size:0.88rem;"></p>
+            </div>
+          </div>
+          <button class="btn-outline btn-sm" onclick="goPortal()">← العودة لبوابة المواد</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="student-name">اسم الطالب (اختياري)</label>
+            <input type="text" id="student-name" placeholder="اكتب اسمك ليظهر في النتيجة والطباعة">
+          </div>
+          <div class="field">
+            <label for="student-group">الشعبة / المجموعة (اختياري)</label>
+            <input type="text" id="student-group" placeholder="مثال: السنة الثالثة — أ">
+          </div>
+        </div>
+
+        <div class="option-group-title">نطاق الأسئلة</div>
+        <div class="radio-grid" id="scope-grid">
+          <label class="radio-card selected"><input type="radio" name="scope" value="full" checked><div><strong>الاختبار الشامل (100 سؤال)</strong><span>النموذج الأول + النموذج الثاني معاً</span></div></label>
+          <label class="radio-card"><input type="radio" name="scope" value="model1"><div><strong>النموذج الأول (50 سؤالاً)</strong><span>20 صح/خطأ، 20 اختياري، 10 مقالي</span></div></label>
+          <label class="radio-card"><input type="radio" name="scope" value="model2"><div><strong>النموذج الثاني (50 سؤالاً)</strong><span>20 صح/خطأ، 20 اختياري، 10 مقالي</span></div></label>
+          <label class="radio-card"><input type="radio" name="scope" value="objective"><div><strong>الموضوعي فقط (80 سؤالاً)</strong><span>تصحيح تلقائي كامل</span></div></label>
+          <label class="radio-card"><input type="radio" name="scope" value="tf"><div><strong>صواب وخطأ فقط (40 سؤالاً)</strong><span>جميع أسئلة الصح والخطأ</span></div></label>
+          <label class="radio-card"><input type="radio" name="scope" value="mcq"><div><strong>اختيار من متعدد فقط (40 سؤالاً)</strong><span>جميع الأسئلة الاختيارية</span></div></label>
+          <label class="radio-card"><input type="radio" name="scope" value="essay"><div><strong>الأسئلة المقالية فقط (20 سؤالاً)</strong><span>مع إجابة نموذجية وتقييم ذاتي</span></div></label>
+        </div>
+
+        <div class="option-group-title">وضع الاختبار</div>
+        <div class="radio-grid" id="mode-grid">
+          <label class="radio-card selected"><input type="radio" name="mode" value="practice" checked><div><strong>المراجعة الفورية</strong><span>يظهر التصحيح والتوضيح مباشرة بعد الإجابة</span></div></label>
+          <label class="radio-card"><input type="radio" name="mode" value="exam"><div><strong>وضع الاختبار</strong><span>لا تظهر الإجابات إلا بعد التسليم النهائي</span></div></label>
+        </div>
+
+        <div class="switches-row">
+          <label class="switch-label"><input type="checkbox" id="opt-timer" onchange="toggleTimerInput()"> تفعيل مؤقت زمني</label>
+          <div id="timer-minutes-wrap" class="hidden" style="display:inline-flex;align-items:center;gap:6px;">
+            <span style="font-size:0.88rem;font-weight:700;color:var(--muted);">المدة بالدقائق:</span>
+            <input type="number" id="opt-timer-mins" min="1" max="240" value="120" style="width:86px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-weight:700;">
+          </div>
+          <label class="switch-label"><input type="checkbox" id="opt-shuffle"> خلط ترتيب الأسئلة</label>
+        </div>
+
+        <div class="setup-cta">
+          <button class="btn-primary" style="min-width:190px;" onclick="startNewSession()">ابدأ الاختبار</button>
+          <button class="btn-warn hidden" id="btn-resume-setup" onclick="resumeSavedSession()">استئناف الجلسة السابقة</button>
+          <button class="btn-outline" onclick="goPortal()">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= الشاشة 3: أداء الاختبار ========================= -->
+  <div id="view-exam" class="hidden">
+    <header class="exam-topbar">
+      <div class="container">
+        <div class="topbar-inner">
+          <div class="topbar-info">
+            <button class="btn-outline btn-sm" onclick="goPortal()">خروج للبوابة</button>
+            <span class="topbar-title" id="topbar-subject"></span>
+            <span class="chip chip-primary" id="topbar-scope"></span>
+          </div>
+          <div class="topbar-info">
+            <span class="timer-badge hidden" id="exam-timer">00:00</span>
+            <button class="btn-soft btn-sm" id="btn-layout-toggle" onclick="toggleLayoutMode()">عرض القائمة</button>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <span class="progress-text" id="progress-text">0 / 0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="exam-layout" id="exam-layout">
+        <section id="questions-container"></section>
+        <aside class="q-map-panel">
+          <button class="q-map-toggle btn-sm" onclick="toggleMapDrawer()">
+            <span>خريطة التنقل السريع بين الأسئلة</span>
+            <span id="map-toggle-icon">▾</span>
+          </button>
+          <div class="q-map-body" id="q-map-body">
+            <div style="font-weight:800;font-size:0.9rem;color:var(--secondary);margin-bottom:8px;">خريطة الأسئلة</div>
+            <div class="q-map-grid" id="q-map-grid"></div>
+            <div class="map-legend">
+              <span><i class="legend-dot" style="background:#f3f7f8;border:1px solid var(--border);"></i>لم يُجب</span>
+              <span><i class="legend-dot" style="background:var(--primary-light);border:1px solid var(--primary);"></i>مُجاب</span>
+              <span><i class="legend-dot" style="background:var(--warn-bg);border:1px solid var(--warn);"></i>مُعلَّم</span>
+              <span><i class="legend-dot" style="background:var(--correct-bg);border:1px solid var(--correct);"></i>صحيح</span>
+              <span><i class="legend-dot" style="background:var(--wrong-bg);border:1px solid var(--wrong);"></i>خطأ</span>
+            </div>
+            <button class="btn-secondary" style="width:100%;margin-top:12px;" onclick="confirmFinishExam()">إنهاء وتسليم الاختبار</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================= الشاشة 4: النتائج والمراجعة والطباعة ========================= -->
+  <div id="view-result" class="hidden">
+    <div class="container" style="padding: 12px 16px 40px;">
+      <div class="print-only-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="logo.jpg" alt="شعار معهد درة الخليج المتوسط" class="institute-logo" style="height:50px;" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+          <span class="logo-fallback">
+            <svg viewBox="0 0 100 100" style="height:44px;width:44px;" aria-hidden="true">
+              <path d="M8 62 L32 50 L49 78 L18 78 Z" fill="#23272a"/>
+              <path d="M92 62 L68 50 L51 78 L82 78 Z" fill="#168fa1"/>
+              <path d="M50 8 C50 8 28 35 28 50 C28 62 38 71 50 71 C62 71 72 62 72 50 C72 35 50 8 50 8 Z" fill="#23272a"/>
+              <circle cx="50" cy="30" r="3.4" fill="#fff"/>
+              <path d="M39 43 H59 C61 43 62 44 62 46 V50 C62 52 61 53 59 53 H44 C41 53 39 55 39 57 C39 60 41 62 45 62 H56" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+            </svg>
+            <span class="logo-fallback-text"><strong>درة الخليج</strong></span>
+          </span>
+          <div>
+            <strong style="font-size:1.15rem;display:block;">معهد درة الخليج المتوسط</strong>
+            <span style="font-size:0.9rem;color:#555;">تقرير نتيجة اختبار المراجعة الإلكترونية</span>
+          </div>
+        </div>
+        <div id="print-date" style="font-size:0.85rem;color:#555;"></div>
+      </div>
+
+      <div class="result-hero" id="result-hero"></div>
+      <div class="breakdown-grid" id="breakdown-grid"></div>
+
+      <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <button class="btn-primary" id="btn-retry-wrong" onclick="retryWrongOnly()">إعادة الأسئلة الخاطئة فقط</button>
+        <button class="btn-soft" onclick="openSetup(currentSubjectId)">بدء محاولة جديدة</button>
+        <button class="btn-outline" onclick="copySummary()">نسخ ملخص النتيجة لواتساب</button>
+        <button class="btn-secondary" onclick="window.print()">طباعة / حفظ PDF</button>
+        <button class="btn-outline" onclick="goPortal()">العودة لبوابة المواد</button>
+      </div>
+
+      <div class="filter-bar no-print" id="review-filters"></div>
+      <div id="review-list"></div>
+    </div>
+  </div>
+
+  <!-- نافذة التأكيد -->
+  <div class="modal-backdrop hidden" id="confirm-modal">
+    <div class="modal-box">
+      <h3 id="modal-title">تأكيد</h3>
+      <p id="modal-msg"></p>
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="closeModal()">إلغاء</button>
+        <button class="btn-primary" id="modal-ok-btn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       دالة الأمان وعزل النصوص البرمجية (Escape + Inline Code LTR)
+       ===================================================================== */
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRichText(text) {
+      return escapeHtml(text).replace(/`([^`]+)`/g, '<code class="ltr-code" dir="ltr">$1</code>');
+    }
+
+    /* =====================================================================
+       بنك الأسئلة الكامل (400 سؤال حرفياً بصيغة Tuples المختصرة)
+       tf:    [id, model, text, answer(bool), explanation]
+       mcq:   [id, model, text, [opt0..3], answerIndex, explanation]
+       essay: [id, model, text, modelAnswer]
+       ===================================================================== */
+    const SUBJECTS = [
+      {
+        id: "powerpoint_2010",
+        storageKey: "durrat_exam_v2_powerpoint_2010",
+        title: "تطبيقات الحاسوب (PowerPoint 2010)",
+        short: "PowerPoint 2010",
+        subtitle: "مراجعة شاملة للأبواب الأربعة: مقدمة البرنامج، الكائنات والوسائط، التأثيرات والعرض، الشريحة الرئيسية والطباعة",
+        icon: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+        tf: [
+          [1,1,"يستخدم برنامج PowerPoint 2010 لإنشاء العروض التقديمية التي تتكون من مجموعة من الشرائح.",true,"هذه هي الوظيفة الأساسية للبرنامج."],
+          [2,1,"يعرض شريط العنوان `(Title bar)` في أعلى النافذة اسم البرنامج واسم العرض التقديمي المفتوح حالياً.",true,"يقع في أعلى نافذة البرنامج."],
+          [3,1,"تستخدم منطقة نافذة المهام `(Thumbnail)` لعرض الشريحة الحالية بحجمها الكامل للتحرير فقط.",false,"تعرض مصغّرات الشرائح للتنقل والترتيب، بينما منطقة الشريحة للتحرير الكامل."],
+          [4,1,"يمكن كتابة الملاحظات الخاصة بالمتحدث داخل جزء الملاحظات `(Notes pane)` أسفل الشريحة.",true,"تساعد الملاحظات المتحدث ولا تظهر للجمهور."],
+          [5,1,"الأمر `Save` (حفظ) والأمر `Save As` (حفظ باسم) يؤديان نفس الوظيفة تماماً عند حفظ الملف لأول مرة.",true,"كلاهما يفتح مربع الحوار لتحديد الاسم والمكان عند أول حفظ."],
+          [6,1,"عند حفظ العرض التقديمي بتنسيق `PDF`، يمكن تعديل نصوص الشرائح بسهولة داخل برنامج PowerPoint بعد ذلك.",false,"تنسيق PDF للعرض والطباعة ولا يُعدل مباشرة داخل PowerPoint 2010."],
+          [7,1,"تعرف ميزة `Storyboarding` بأنها تخطيط تسلسل الشرائح وتنظيم أفكار العرض التقديمي قبل البدء بالتصميم.",true,"تساعد على بناء هيكل واضح للعرض قبل التصميم."],
+          [8,1,"لا يمكن تغيير تخطيط الشريحة `(Slide Layout)` بعد إنشائها وإضافة نصوص إليها.",false,"يمكن تغييره في أي وقت من تبويب الصفحة الرئيسية."],
+          [9,1,"يمكن إدراج صورة من ملف محفوظ على الجهاز أو إدراج قصاصة فنية `(Clip Art)` من تبويب «إدراج».",true,"يضم تبويب إدراج أوامر الصور والقصاصات الفنية."],
+          [10,1,"تُستخدم ميزة «ألبوم الصور» لإضافة مجموعة من الصور دفعة واحدة داخل عرض تقديمي.",true,"تنشئ شرائح للصور تلقائياً."],
+          [11,1,"لا يسمح برنامج PowerPoint 2010 بتحديد أكثر من كائن واحد على شريحة العرض في نفس الوقت.",false,"يمكن تحديد عدة كائنات باستخدام `Ctrl` أو `Shift`."],
+          [12,1,"تُستخدم المخططات الهيكلية لعرض العلاقات التنظيمية أو التسلسل الهرمي داخل الشريحة.",true,"عبر أداة `SmartArt`."],
+          [13,1,"يمكن التحكم في تأثيرات الانتقال `(Transitions)` وتحديد زمن الانتقال بين شريحة وأخرى.",true,"من تبويب انتقالات ومجموعة التوقيت."],
+          [14,1,"تطبق التأثيرات الحركية `(Animations)` على الانتقال بين الشرائح، بينما تُطبق «الانتقالات» على الكائنات داخل الشريحة.",false,"العكس هو الصحيح: الانتقالات بين الشرائح والحركات على الكائنات داخلها."],
+          [15,1,"يتيح البرنامج ميزة إخفاء الشريحة حتى لا تظهر أثناء العرض التقديمي مع بقائها داخل الملف.",true,"من تبويب عرض الشرائح ← إخفاء الشريحة."],
+          [16,1,"يمكن إظهار المسطرة وخطوط الشبكة وخطوط الإرشاد من تبويب «عرض» للمساعدة في محاذاة الكائنات.",true,"مفيدة لضبط تنسيق ومواقع العناصر."],
+          [17,1,"يمكن إضافة تعليق `(Comment)` داخل الشريحة لمراجعة العرض دون أن يظهر التعليق للجمهور أثناء العرض.",true,"التعليقات مخصصة للمراجعة والتعاون فقط."],
+          [18,1,"أي تعديل يتم إجراؤه على الشريحة الرئيسية `(Slide Master)` ينعكس تلقائياً على جميع الشرائح المرتبطة بها.",true,"لتوحيد التصميم والخطوط والشعار."],
+          [19,1,"الامتداد الافتراضي لملفات العروض التقديمية في PowerPoint 2010 هو `.docx`.",false,"الامتداد الافتراضي هو `.pptx`، أما `.docx` فلبرنامج Word."],
+          [20,1,"تسمح إعدادات الطباعة في البرنامج بطباعة أكثر من شريحة في الصفحة الواحدة (مثل النشرات).",true,"تصل حتى 9 شرائح في الصفحة."],
+          [21,2,"الامتداد `.ppsx` يُستخدم لحفظ العرض بحيث يفتح مباشرة في وضع «عرض الشرائح» بدلاً من وضع التحرير.",true,"يمثل `PowerPoint Show`."],
+          [22,2,"استبدل تبويب «ملف» `(File)` في PowerPoint 2010 زر `Office` الذي كان موجوداً في إصدار 2007.",true,"يعرض قائمة Backstage للتحكم بالملف."],
+          [23,2,"لا يمكن حفظ العرض التقديمي في PowerPoint 2010 بالتنسيق القديم `.ppt` المتوافق مع إصدار 2003.",false,"يمكن الحفظ كـ `PowerPoint 97-2003 Presentation`."],
+          [24,2,"يتيح أمر «نسخ التنسيق» `(Format Painter)` نقل تنسيق نص أو كائن محدد إلى نص أو كائن آخر بسرعة.",true,"موجود في تبويب الصفحة الرئيسية."],
+          [25,2,"لا يمكن إدراج جدول داخل شريحة PowerPoint 2010 إلا عن طريق نسخه من برنامج Excel.",false,"يمكن إدراج جدول مباشرةً من تبويب «إدراج»."],
+          [26,2,"يوفر PowerPoint 2010 أداة «إزالة الخلفية» `(Remove Background)` للصور المدرجة داخل الشريحة.",true,"إحدى الميزات الجديدة في إصدار 2010."],
+          [27,2,"يمكن دمج عدة أشكال وكائنات معاً لتحريكها وتنسيقها كوحدة واحدة باستخدام أمر «تجميع» `(Group)`.",true,"ويتم ذلك عبر الاختصار `Ctrl+G`."],
+          [28,2,"لا يدعم PowerPoint 2010 اقتطاع `(Trim)` مقاطع الفيديو أو الصوت المدرجة داخل الشريحة.",false,"يمكن قص بداية ونهاية الفيديو والصوت من تبويب تشغيل."],
+          [29,2,"توجد أربعة أنواع رئيسية للحركات `(Animations)`: الدخول، التوكيد، الإنهاء، ومسارات الحركة.",true,"وتسمح بتحكم كامل في حركة الكائنات."],
+          [30,2,"تظهر جميع التأثيرات الحركية داخل الشريحة دائماً في نفس اللحظة ولا يمكن ترتيب تتابعها.",false,"يمكن التحكم في الترتيب والتوقيت من «جزء الحركة» `(Animation Pane)`."],
+          [31,2,"يُستخدم المفتاح `F5` لبدء تشغيل عرض الشرائح من الشريحة الحالية وليس من البداية.",false,"`F5` يبدأ من البداية، أما `Shift+F5` فمن الشريحة الحالية."],
+          [32,2,"يمكن إنشاء ارتباط تشعبي `(Hyperlink)` داخل الشريحة ينقل المستخدم إلى شريحة أخرى أو موقع إلكتروني.",true,"باستخدام الاختصار `Ctrl+K`."],
+          [33,2,"تُعد طريقة عرض «فارز الشرائح» `(Slide Sorter)` الأنسب لإعادة ترتيب عدد كبير من الشرائح بسرعة.",true,"تعرض جميع الشرائح كمصغّرات مرتبة."],
+          [34,2,"لا يمكن طباعة ملاحظات المتحدث `(Notes)` المصاحبة لكل شريحة في PowerPoint 2010.",false,"يمكن اختيار تخطيط «صفحات الملاحظات» في إعدادات الطباعة."],
+          [35,2,"يتيح خيار طباعة «3 شرائح» في النشرات `(Handouts)` خطوطاً فارغة بجانب كل شريحة لتدوين الملاحظات.",true,"وهو خيار شائع ومفيد للطلاب والحضور."],
+          [36,2,"لا يمكن تغيير اتجاه الشريحة بين العمودي `(Portrait)` والأفقي `(Landscape)` بعد إنشاء العرض.",false,"يمكن التغيير من تبويب تصميم ← إعداد الصفحة."],
+          [37,2,"يُستخدم خيار «تدرج الرمادي» أو «أبيض وأسود خالص» في الطباعة لتوفير الحبر الملون.",true,"يتاح من إعدادات الطباعة في تبويب ملف."],
+          [38,2,"حذف شريحة من العرض لا يؤثر على ترقيم بقية الشرائح التلقائي.",false,"يتحدث ترقيم الشرائح تلقائياً بعد الحذف."],
+          [39,2,"يمكن حفظ قالب تصميم مخصص لاستخدامه لاحقاً بامتداد `.potx` في PowerPoint 2010.",true,"يمثل `PowerPoint Template`."],
+          [40,2,"يُستخدم أمر «إعادة تعيين» `(Reset)` لإرجاع مواضع وأحجام وتنسيقات عناصر الشريحة إلى حالتها الافتراضية في التخطيط.",true,"مفيد عند تغير أماكن النصوص بالخطأ."]
+        ],
+        mcq: [
+          [41,1,"الشريط الذي يقع أسفل نافذة البرنامج ويعرض رقم الشريحة الحالية وأزرار طرق العرض هو:",["شريط العنوان","شريط التبويبات","شريط الحالة `(Status bar)`","نافذة المهام"],2,"شريط الحالة أسفل النافذة."],
+          [42,1,"التبويب الذي يحتوي على أوامر فتح وحفظ وطباعة وإغلاق العرض التقديمي هو تبويب:",["الصفحة الرئيسية","ملف `(File)`","إدراج","تصميم"],1,"يعرض قائمة Backstage."],
+          [43,1,"لإضافة نسخة من الملف باسم جديد أو في مكان جديد نستخدم الأمر:",["حفظ `(Save)`","حفظ باسم `(Save As)`","جديد `(New)`","إغلاق `(Close)`"],1,"يحفظ نسخة مستقلة."],
+          [44,1,"لتغيير تنسيق ألوان وخطوط وخلفيات العرض التقديمي بالكامل دفعة واحدة نستخدم:",["السمات `(Themes)`","الحركات","الانتقالات","التدقيق الإملائي"],0,"تطبّق تصميماً موحداً."],
+          [45,1,"التبويب المسؤول عن إضافة النصوص والصور والجداول والأشكال والصوت والفيديو هو تبويب:",["مراجعة","عرض","إدراج `(Insert)`","انتقالات"],2,"يحتوي على كافة عناصر الإدراج."],
+          [46,1,"لإدراج نص في مكان حر على الشريحة لا يحتوي على مربع نص نستخدم:",["رأس وتذييل","إضافة خانة النص `(Text Box)`","جدول","لقطة شاشة"],1,"للكتابة الحرة في أي مكان."],
+          [47,1,"ميزة تتيح تصوير نافذة مفتوحة على سطح المكتب وإدراجها مباشرة كصورة في الشريحة هي:",["ألبوم الصور","قصاصة فنية","اللقطة البينية `(Screenshot)`","مخطط هيكلي"],2,"تلتقط النوافذ المفتوحة مباشرة."],
+          [48,1,"عند الرغبة في تحديد أكثر من كائن على الشريحة معاً نضغط باستمرار على مفتاح:",["`Esc`","`Shift` أو `Ctrl`","`Enter`","`Backspace`"],1,"للتحديد المتعدد."],
+          [49,1,"التبويب المستخدم لتغيير خلفيات الشرائح واختيار «السمات» هو تبويب:",["تصميم `(Design)`","حركات","عرض الشرائح","ملف"],0,"يتحكم بالمظهر العام للشرائح."],
+          [50,1,"لعرض البيانات الرقمية ومقارنتها بصرياً باستخدام أعمدة أو خطوط أو دائرة ندرج:",["مخطط بياني `(Chart)`","مخطط هيكلي","مقطع","قصاصة فنية"],0,"لتمثيل الأرقام بصرياً."],
+          [51,1,"لإضافة تأثيرات بصرية تظهر عند الانتقال من شريحة إلى الشريحة التي تليها نستخدم تبويب:",["حركات","انتقالات `(Transitions)`","تصميم","إدراج"],1,"خاص بالانتقال بين الشرائح."],
+          [52,1,"لإضافة حركة مخصصة على صورة أو عنوان داخل الشريحة نستخدم تبويب:",["حركات `(Animations)`","انتقالات","مراجعة","عرض"],0,"خاص بحركة الكائنات."],
+          [53,1,"الميزة التي تسمح بتحديد زمن عرض كل شريحة تلقائياً أثناء العرض التقديمي هي:",["إخفاء الشريحة","عرض الشريحة ضمن زمن معين","اتجاه طرق العرض","إنشاء تعليق"],1,"مثل أوقات التمرين."],
+          [54,1,"التبويب الذي يحتوي على أوامر «إظهار المسطرة» و«خطوط الشبكة» و«الشريحة الرئيسية» هو:",["عرض `(View)`","مراجعة","إدراج","تصميم"],0,"يضم أدوات العرض والمحاذاة."],
+          [55,1,"للتحقق من خلو العرض التقديمي من الأخطاء الإملائية والنحوية نستخدم تبويب:",["انتقالات","مراجعة `(Review)`","تصميم","عرض الشرائح"],1,"أو مفتاح `F7`."],
+          [56,1,"الشريحة المسؤولة عن توحيد الشعار والخطوط والتنسيق العام في كل شرائح العرض هي:",["الشريحة المخفية","الشريحة الأولى فقط","الشريحة الرئيسية `(Slide Master)`","شريحة الملاحظات"],2,"تتحكم بتصميم الشرائح المرتبطة بها."],
+          [57,1,"لتنظيم العرض التقديمي الطويل وتقسيم شرائحه إلى مجموعات منطقية نستخدم ميزة:",["إضافة مقطع `(Section)`","تدوير النص","التعداد الرقمي","أنماط الصور"],0,"ميزة تنظيمية أُضيفت في 2010."],
+          [58,1,"لإضافة نص أو رقم شريحة أو تاريخ يتكرر أسفل جميع الشرائح نستخدم أمر:",["إضافة جدول","إدراج الرأس والتذييل","إدراج صوت","إضافة تعليق"],1,"من تبويب إدراج."],
+          [59,1,"عند الرغبة في تشغيل مقطع مرئي أو صوتي داخل الشريحة نختارهما من تبويب:",["ملف","إدراج `(Insert)`","مراجعة","حركات"],1,"ضمن مجموعة وسائط."],
+          [60,1,"لإظهار أو إخفاء عرض شريحة معينة أثناء عرض الشرائح دون حذفها نستخدم تبويب:",["عرض الشرائح `(Slide Show)`","إدراج","تصميم","الصفحة الرئيسية"],0,"أو النقر بالزر الأيمن على الشريحة."],
+          [61,2,"الاختصار المستخدم لإدراج شريحة جديدة في العرض التقديمي هو:",["`Ctrl+N`","`Ctrl+M`","`Ctrl+S`","`Ctrl+D`"],1,"`Ctrl+N` ينشئ ملفاً جديداً و`Ctrl+M` شريحة جديدة."],
+          [62,2,"الاختصار المستخدم لإنشاء نسخة مكررة `(Duplicate)` من الشريحة أو الكائن المحدد هو:",["`Ctrl+D`","`Ctrl+P`","`Ctrl+K`","`Ctrl+Z`"],0,"يكرر العنصر المحدد فوراً."],
+          [63,2,"الاختصار المستخدم لبدء عرض الشرائح من الشريحة الحالية مباشرةً هو:",["`F5`","`Shift+F5`","`F7`","`Ctrl+F5`"],1,"بينما `F5` يبدأ من الشريحة الأولى."],
+          [64,2,"لإنهاء وضع عرض الشرائح والعودة إلى نافذة التحرير نضغط على مفتاح:",["`Enter`","`Space`","`Esc`","`Tab`"],2,"مفتاح الهروب ينهي العرض."],
+          [65,2,"لتشغيل التدقيق الإملائي داخل العرض التقديمي باستخدام لوحة المفاتيح نضغط:",["`F1`","`F5`","`F7`","`F12`"],2,"`F12` يفتح «حفظ باسم»."],
+          [66,2,"الاختصار المستخدم لفتح نافذة «حفظ باسم» `(Save As)` هو:",["`Ctrl+O`","`F12`","`Ctrl+W`","`Ctrl+H`"],1,"أو من تبويب ملف."],
+          [67,2,"أي من الحركات التالية تُصنف ضمن حركات «التوكيد» `(Emphasis)`؟",["التلاشي للخارج عند الاختفاء","تكبير الكائن أو تغيير لونه وهو في مكانه","المسار الدائري للكائن","الظهور من خارج الشريحة"],1,"تؤكد على العنصر أثناء وجوده بالشريحة."],
+          [68,2,"لترتيب طبقة كائن (مثل صورة أو شكل) ليظهر فوق كائن آخر نستخدم أمر:",["إحضار للمقدمة `(Bring to Front)`","نسخ التنسيق","دمج الشرائح","تباعد الأسطر"],0,"يتحكم بترتيب التداخل."],
+          [69,2,"الأداة التي تسمح بنقل شكل ولون وحجم خط نص إلى نص آخر بضغطة زر هي:",["السمات","نسخ التنسيق `(Format Painter)`","المخطط الهيكلي","مربع النص"],1,"من مجموعة الحافظة."],
+          [70,2,"لتحرير الفيديو وتحديد نقطة البداية والنهاية له داخل PowerPoint 2010 نستخدم أمر:",["إزالة الخلفية","اقتطاع الفيديو `(Trim Video)`","إعادة تعيين","التجميع"],1,"من تبويب أدوات الفيديو ← تشغيل."],
+          [71,2,"يُستخدم الأمر `Apply To All` في تبويب الانتقالات من أجل:",["تطبيق حركة الكائنات على النص","تطبيق نفس تأثير الانتقال وتوقيته على جميع الشرائح","حذف الشرائح المخفية","طباعة جميع الشرائح"],1,"يوحّد الانتقال في كامل العرض."],
+          [72,2,"أي من طرق العرض التالية تعرض العرض داخل نافذة البرنامج مع أزرار تنقل سفلية دون ملء الشاشة بالكامل؟",["طريقة عرض القراءة `(Reading View)`","الشريحة الرئيسية","مخطط تفصيلي","عرض الملاحظات"],0,"مناسبة للمراجعة السريعة."],
+          [73,2,"النافذة التي تعرض الشريحة القادمة وملاحظات المتحدث والوقت على شاشة المدرب أثناء العرض هي:",["طريقة عرض مقدم العرض `(Presenter View)`","فارز الشرائح","مصغّر الصور","جزء الملاحظات"],0,"تعمل مع جهازي عرض."],
+          [74,2,"الاختصار المستخدم لإدراج ارتباط تشعبي `(Hyperlink)` داخل الشريحة هو:",["`Ctrl+L`","`Ctrl+K`","`Ctrl+H`","`Ctrl+E`"],1,"لربط الشرائح أو الملفات أو المواقع."],
+          [75,2,"لتغيير تباعد الهوامش وحجم الشريحة (مثل `4:3` أو `16:9`) أو اتجاهها نذهب إلى تبويب:",["تصميم ← إعداد الصفحة","إدراج ← أشكال","عرض ← إظهار","مراجعة ← مقارنة"],0,"يتحكم بأبعاد واتجاه الشرائح."],
+          [76,2,"أي خيار في طباعة النشرات `(Handouts)` يعطي خطوطاً مخصصة لكتابة ملاحظات الجمهور؟",["2 شريحة","3 شرائح","6 شرائح","9 شرائح"],1,"خيار 3 شرائح فقط."],
+          [77,2,"لمنع تعديل أو حذف عناصر متكررة كالشعار من داخل الشرائح العادية يجب إضافتها في:",["شريحة الملاحظات","الشريحة الرئيسية `(Slide Master)`","أول شريحة فقط","المقطع الأول"],1,"تصبح خلفية موحدة غير قابلة للتعديل العرضي."],
+          [78,2,"لتحويل النصوص البسيطة إلى نص مزخرف بظلال وتأثيرات بصرية نستخدم ميزة:",["`WordArt`","`Clip Art`","`Note Pane`","`Slide Sorter`"],0,"من تبويب إدراج."],
+          [79,2,"الأمر المستخدم لتطبيق تأثير انتقال تلقائي للشريحة بعد عدد محدد من الثواني هو:",["تفعيل خيار `After` وتحديد الزمن","إدراج تعليق","تغيير لون الخلفية","إخفاء الشريحة"],0,"في مجموعة التوقيت."],
+          [80,2,"لإغلاق العرض التقديمي المفتوح فقط دون إغلاق برنامج PowerPoint نفسه نستخدم:",["`Alt+F4`","ملف ← إغلاق `(Close)`","ملف ← حفظ","مفتاح `Esc`"],1,"أو `Ctrl+W`."]
+        ],
+        essay: [
+          [81,1,"عدد أربعة من مكونات نافذة برنامج العرض التقديمي PowerPoint 2010 الأساسية.","شريط العنوان، شريط التبويبات، نافذة المهام `(Thumbnail)`، منطقة الشريحة `(Slide)`، جزء الملاحظات `(Notes pane)`، وشريط الحالة `(Status bar)`."],
+          [82,1,"ما الفرق بين الأمر `Save` (حفظ) والأمر `Save As` (حفظ باسم) عند حفظ العرض التقديمي؟","الأمر `Save` يحفظ التعديلات على نفس الملف وبنفس الاسم والمكان، أما `Save As` فيسمح بحفظ نسخة جديدة باسم مختلف أو موقع مختلف أو تنسيق مختلف."],
+          [83,1,"اذكر طريقتين لفتح عرض تقديمي موجود مسبقاً على جهاز الحاسوب.","(1) من خارج البرنامج: النقر المزدوج على أيقونة الملف المحفوظ. (2) من داخل البرنامج: عبر تبويب «ملف» ← «فتح» `(Open)` أو `Ctrl+O` وتحديد الملف."],
+          [84,1,"ما المقصود بميزة تخطيط الشريحة `(Slide Layout)` ومتى نحتاج لتغييرها؟","هو الترتيب والهيكل الذي يحدد أماكن النصوص والكائنات في الشريحة (مثل: عنوان فقط، عنوان ومحتوى، مقارنة)، ونحتاج لتغييره ليناسب نوع المحتوى المراد عرضه."],
+          [85,1,"اذكر أربعة أنواع من الكائنات التي يمكن إدراجها داخل الشريحة من تبويب «إدراج».","صور، قصاصات فنية، أشكال هندسية، مخطط هيكلي `(SmartArt)`، مخطط بياني، جدول، فيديو، صوت، رأس وتذييل، ومربع نص."],
+          [86,1,"ما الفرق بين «تأثيرات الانتقال» `(Transitions)` و«التأثيرات الحركية» `(Animations)`؟","الانتقالات تُطبق على الحركة البصرية عند الانتقال من شريحة إلى أخرى، بينما الحركات تُطبق على العناصر والكائنات الموجودة داخل الشريحة الواحدة."],
+          [87,1,"ما الفائدة من استخدام ميزة «إخفاء الشريحة» في العرض التقديمي؟","إبقاء الشريحة محفوظة داخل الملف للرجوع إليها أو طباعتها أو استخدامها لاحقاً دون أن تظهر للجمهور أثناء تشغيل العرض التقديمي."],
+          [88,1,"عدد ثلاث وظائف مهمة موجودة في تبويب «عرض» `(View)`.","إظهار المسطرة، إظهار خطوط الشبكة وخطوط الإرشاد، التنقل بين طرق العرض الرئيسية، عرض الشريحة الرئيسية، وتغيير اتجاه طرق العرض."],
+          [89,1,"ما هي «الشريحة الرئيسية» `(Slide Master)` وما وجه اختلافها عن بقية الشرائح؟","هي شريحة تحكم رئيسية تحدد التصميم العام والخطوط والألوان والشعارات المتكررة، وتختلف عن بقية الشرائح بأن أي تعديل عليها يُطبق تلقائياً على جميع الشرائح المرتبطة بها."],
+          [90,1,"اذكر اثنين من الخيارات التي يمكن ضبطها ضمن إعدادات طباعة الشرائح في PowerPoint 2010.","تحديد نطاق الشرائح (الكل أو شرائح محددة)، اختيار عدد الشرائح في الصفحة (النشرات)، اختيار الطباعة بالألوان أو التدرج الرمادي أو أبيض وأسود، وتحديد عدد النسخ."],
+          [91,2,"ما الفرق بين الامتدادين `.pptx` و`.ppsx` في PowerPoint 2010؟","`.pptx` هو الامتداد الافتراضي الذي يفتح العرض داخل نافذة التحرير، بينما `.ppsx` يحفظ الملف كعرض شرائح يفتح مباشرة بملء الشاشة للعرض فقط."],
+          [92,2,"عدد الأنواع الأربعة للتأثيرات الحركية `(Animations)` مع توضيح وظيفة كل منها باختصار.","الدخول (لإظهار الكائن)، التوكيد (للفت الانتباه لكائن ظاهر)، الإنهاء (لإخفاء الكائن)، ومسارات الحركة (لتحريك الكائن وفق مسار محدد على الشريحة)."],
+          [93,2,"ما الفائدة من استخدام «المقاطع» `(Sections)` في العروض التقديمية الطويلة؟","تسمح بتقسيم الشرائح إلى مجموعات منطقية بعناوين واضحة مما يسهل تنظيم العرض وطيّه أو نقله وتنسيقه دفعة واحدة."],
+          [94,2,"اذكر ثلاث طرق عرض رئيسية للشرائح متوفرة في تبويب «عرض» واذكر فائدة كل منها.","العادي (لتحرير الشرائح)، فارز الشرائح (لرؤية المصغرات وإعادة ترتيبها)، صفحة الملاحظات (لعرض وطباعة الشريحة مع ملاحظات المتحدث)، وطريقة عرض القراءة."],
+          [95,2,"اشرح أهمية ميزة «التجميع» `(Group)` ومتى نلجأ إليها في الشريحة.","تدمج عدة كائنات (أشكال/نصوص/صور) في كائن واحد لتسهيل نقلها أو تغيير حجمها أو تطبيق حركة واحدة عليها معاً دون اختلال تناسقها."],
+          [96,2,"ما المقصود بميزة «تسجيل التوقيت / أوقات التمرين» `(Rehearse Timings)`؟","أداة في تبويب عرض الشرائح تحسب الزمن الذي تقضيه على كل شريحة أثناء التدريب وتحفظه لتشغيل العرض تلقائياً بنفس التوقيت لاحقاً."],
+          [97,2,"وضح وظيفة كل من: `F5` و`Shift+F5` و`Esc` أثناء التعامل مع العرض التقديمي.","`F5`: بدء العرض من الشريحة الأولى. `Shift+F5`: بدء العرض من الشريحة الحالية. `Esc`: إنهاء وضع العرض والعودة لوضع التحرير."],
+          [98,2,"اذكر خطوات إدراج رابط تشعبي `(Hyperlink)` ينتقل من زر أو نص إلى شريحة أخرى داخل نفس العرض.","تحديد النص أو الكائن ← تبويب «إدراج» ← «ارتباط تشعبي» (أو `Ctrl+K`) ← اختيار «مكان في هذا المستند» ← تحديد الشريحة المطلوبة ← موافق."],
+          [99,2,"ما الفرق بين خيار طباعة «شرائح بملء الصفحة» و«النشرات» `(Handouts)`؟","ملء الصفحة يطبع شريحة واحدة كبيرة في كل ورقة، بينما النشرات تطبع أكثر من شريحة في الورقة الواحدة (2، 3، 4، 6، أو 9) لتوفير الورق وتوزيعها على الحضور."],
+          [100,2,"ما الغرض من استخدام أدوات التعديل على الفيديو (مثل اقتطاع الفيديو والتلاشي) في PowerPoint 2010؟","تسمح بقص الأجزاء غير المرغوبة من بداية أو نهاية المقطع وإضافة تأثير تلاشي ناعم للصوت أو الصورة دون الحاجة لبرنامج مونتاج خارجي."]
+        ]
+      },
+      {
+        id: "web_design_html_css",
+        storageKey: "durrat_exam_v2_web_design_html_css",
+        title: "تصميم مواقع الويب (HTML & CSS)",
+        short: "HTML & CSS",
+        subtitle: "مراجعة شاملة للوحدات الثلاث: مفاهيم أساسية، لغة HTML، وتنسيقات CSS",
+        icon: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+        tf: [
+          [1,1,"تُعرف شبكة الويب العالمية `(WWW)` بأنها مجموعة من المستندات والصفحات المترابطة عبر الإنترنت.",true,"تشمل الصفحات والوسائط المرتبطة تشعبياً."],
+          [2,1,"المتصفح `(Web Browser)` هو برنامج يُستخدم لتصميم قواعد البيانات فقط ولا يستطيع عرض صفحات HTML.",false,"وظيفته الرئيسية قراءة وتفسير وعرض صفحات الويب."],
+          [3,1,"يشير الاختصار `URL` إلى عنوان الموقع أو الصفحة الفريد على شبكة الإنترنت.",true,"`Uniform Resource Locator`."],
+          [4,1,"يُعد البروتوكول `HTTPS` أكثر أماناً من `HTTP` لأنه يقوم بتشفير البيانات المنقولة بين المتصفح والخادم.",true,"حرف S يشير إلى `Secure`."],
+          [5,1,"عملية رفع الملفات من جهاز المستخدم إلى خادم الإنترنت تُسمى التنزيل `(Download)`.",false,"الرفع هو `Upload` أما التنزيل من الخادم فهو `Download`."],
+          [6,1,"لغة `HTML` هي لغة برمجة إجرائية تُستخدم لإنشاء شروط وحلقات تكرار حسابية.",false,"هي لغة توصيف هيكلية `(Markup Language)` لبناء محتوى الصفحات."],
+          [7,1,"يجب حفظ مستند `HTML` بامتداد `.html` أو `.htm` ليتمكن المتصفح من عرضه كصفحة ويب.",true,"وتكفي أداة المفكرة `(Notepad)` لكتابته."],
+          [8,1,"الوسم `<h1>` يُستخدم لإنشاء أصغر عنوان في الصفحة بينما `<h6>` للأكبر حجماً.",false,"العكس صحيح: `<h1>` هو الأكبر و`<h6>` هو الأصغر."],
+          [9,1,"الوسم `<p>` يُستخدم لإنشاء فقرة نصية جديدة داخل صفحة الويب.",true,"يضيف تباعداً تلقائياً قبل وبعد الفقرة."],
+          [10,1,"يُعد الوسم `<br>` من الوسوم الفارغة التي لا تحتاج إلى وسم إغلاق لإنشاء سطر جديد.",true,"ويُكتب `<br>` أو `<br />` في XHTML."],
+          [11,1,"تُستخدم الخاصية `src` داخل الوسم `<img>` لتحديد مسار أو عنوان الصورة المراد عرضها.",true,"`src` اختصار `source`."],
+          [12,1,"تُستخدم الخاصية `href` داخل وسم الرابط `<a>` لتحديد وجهة الرابط التشعبي.",true,"مثال: `<a href=\"page.html\">`."],
+          [13,1,"تُنشئ علامة `<ul>` قائمة مرقّمة بينما تُنشئ `ol` قائمة نقطية غير مرتبة.",false,"`<ul>` غير مرتبة (نقطية) و`<ol>` مرتبة (مرقمة)."],
+          [14,1,"في جداول `HTML` يُستخدم الوسم `<tr>` لإنشاء صف جديد داخل الجدول.",true,"`Table Row`."],
+          [15,1,"الخاصية `type=\"password\"` في عنصر `<input>` تُظهر الأحرف المكتوبة كنقاط أو رموز مخفية.",true,"لحماية كلمات المرور عند الكتابة."],
+          [16,1,"يوضع تعريف نوع المستند `<!DOCTYPE html>` في نهاية صفحة الويب بعد إغلاق `</html>`.",false,"يجب وضعه في أول سطر من المستند."],
+          [17,1,"تُستخدم لغة `CSS` لفصل تنسيق ومظهر صفحات الويب عن هيكل المحتوى المكتوب بـ `HTML`.",true,"تسهّل الصيانة وتوحيد التصميم."],
+          [18,1,"عند استخدام المحدد بالمعرّف `(ID Selector)` في `CSS` نبدأ اسمه برمز النقطة `.`.",false,"المعرّف يبدأ بـ `#` بينما الفئة `(Class)` تبدأ بـ `.`."],
+          [19,1,"الخاصية `margin` في `CSS` تتحكم بالهوامش الخارجية المحيطة بالعنصر خارج الحدود.",true,"أما `padding` فللهوامش الداخلية."],
+          [20,1,"تُستخدم الخاصية `border-collapse: collapse;` لدمج حدود خلايا الجدول المتجاورة في حد واحد أنيق.",true,"تُزال المسافة المزدوجة بين حدود الخلايا."],
+          [21,2,"يُقصد باستضافة المواقع `(Web Hosting)` تخزين ملفات الموقع على خادم متصل بالإنترنت ليكون متاحاً للزوار.",true,"تقدمها شركات الاستضافة."],
+          [22,2,"يتكون اسم النطاق `(Domain Name)` من اسم الموقع متبوعاً بامتداد مثل `.com` أو `.edu`.",true,"يُستخدم بديلاً سهلاً لعناوين IP الرقمية."],
+          [23,2,"لا توجد فرق بين «صفحة الويب» `(Webpage)` و«موقع الويب» `(Website)` فهما بنفس المعنى تماماً.",false,"الموقع يتكون من مجموعة صفحات ويب مترابطة."],
+          [24,2,"يمكن استخدام محرر نصوص بسيط مثل «المفكرة» `(Notepad)` لكتابة شيفرة `HTML`.",true,"لا يلزم توفر برنامج مدفوع."],
+          [25,2,"الوسم `<title>` يوضع داخل قسم `<body>` ليظهر كعنوان رئيسي داخل محتوى الصفحة.",false,"يوضع داخل `<head>` ليظهر في شريط/لسان المتصفح."],
+          [26,2,"الوسم `<strong>` يبرز النص بخط عريض ويدل على أهمية دلالية أكبر مقارنة بالنص العادي.",true,"ويقابله `<em>` للتأكيد المائل."],
+          [27,2,"يُستخدم الوسم `<sup>` لكتابة الأسس والأرقام العلوية مثل `x²` بينما `<sub>` للكتابة السفلية مثل `H₂O`.",true,"`superscript` و`subscript`."],
+          [28,2,"تسمح الخاصية `alt` في وسم الصورة `<img>` بعرض نص بديل إذا فشل تحميل الصورة.",true,"ومهمة أيضاً لقارئات الشاشة."],
+          [29,2,"لدمج خليتين أفقياً في صف واحد داخل جدول `HTML` نستخدم الخاصية `rowspan`.",false,"للدمج الأفقي نستخدم `colspan` وللرأسي `rowspan`."],
+          [30,2,"تسمح أزرار الاختيار `radio` للمستخدم بتحديد أكثر من خيار واحد من نفس المجموعة في نفس الوقت.",false,"أزرار `radio` تسمح بخيار واحد فقط، أما `checkbox` فللمتعدد."],
+          [31,2,"الوسم `<fieldset>` مع `<legend>` يُستخدمان لتقسيم حقول الاستمارة إلى مجموعات منطقية ذات عنوان.",true,"ينظمان الاستمارات الطويلة."],
+          [32,2,"تُلزم قواعد `XHTML` بكتابة أسماء الوسوم بأحرف صغيرة وإغلاق جميع الوسوم المفتوحة.",true,"وهي أكثر صرامة من HTML التقليدية."],
+          [33,2,"أضافت لغة `HTML5` وسمَي `<video>` و`<audio>` لتشغيل الوسائط مباشرة دون الحاجة لإضافة `Flash`.",true,"تدعمهما كافة المتصفحات الحديثة."],
+          [34,2,"يمكن كتابة التعليقات في `HTML` بنفس صيغة `CSS` وهي `/* تعليق */`.",false,"تعليقات HTML تُكتب `<!-- تعليق -->`."],
+          [35,2,"تُكتب شيفرة `CSS` الخارجية في ملف مستقل بامتداد `.css` ويُربط بالصفحة عبر الوسم `<link>` داخل `<head>`.",true,"مفيدة لتوحيد التصميم بين عدة صفحات."],
+          [36,2,"تمتلك قواعد التنسيق المضمّنة داخل الوسم `(Inline CSS)` أولوية أقل من ملف `CSS` الخارجي.",false,"الـ Inline CSS لها أولوية أعلى من الداخلية والخارجية."],
+          [37,2,"تحوّل الخاصية `text-transform: uppercase;` جميع أحرف النص الإنجليزي إلى أحرف كبيرة.",true,"وتوجد قيم `lowercase` و`capitalize`."],
+          [38,2,"الخاصية `text-indent` في `CSS` تتحكم بتباعد الأحرف داخل الكلمة الواحدة.",false,"تتحكم بإزاحة السطر الأول من الفقرة."],
+          [39,2,"يمكن استخدام خاصية `list-style-image` لوضع صورة صغيرة مخصصة بدلاً من نقاط القائمة العادية.",true,"عبر القيمة `url(...)`."],
+          [40,2,"يُعد العنصر `<div>` عنصراً كتلياً `(Block)` يُستخدم لتقسيم الصفحة وتجميع العناصر لتنسيقها معاً.",true,"أساسي في تخطيط صفحات الويب."]
+        ],
+        mcq: [
+          [41,1,"أي مما يلي يُعد من أشهر متصفحات الويب؟",["Microsoft Word","Google Chrome","Adobe Photoshop","Excel"],1,"Chrome وFirefox وEdge وSafari متصفحات."],
+          [42,1,"الوسم الجذري الذي يحتوي على كامل محتويات صفحة `HTML` هو:",["`<body>`","`<head>`","`<html>`","`<title>`"],2,"يبدأ به وينتهي به المستند."],
+          [43,1,"القسم الذي يضم البيانات التعريفية وعنوان الصفحة وروابط ملفات `CSS` هو:",["`<body>`","`<head>`","`<form>`","`<table>`"],1,"لا يظهر محتواه مباشرة داخل مساحة الصفحة."],
+          [44,1,"أي وسم يُستخدم لإنشاء أكبر عنوان رئيسي في صفحة الويب؟",["`<h6>`","`<head>`","`<h1>`","`<p>`"],2,"تدريج العناوين من `h1` الأكبر حتى `h6` الأصغر."],
+          [45,1,"لإنشاء خط أفقي فاصل بين أجزاء محتوى الصفحة نستخدم الوسم:",["`<br>`","`<hr>`","`<line>`","`<p>`"],1,"`Horizontal Rule`."],
+          [46,1,"أي خيار يمثل الطريقة الصحيحة لإدراج صورة مع نص بديل؟",["`<img href=\"a.jpg\">`","`<image src=\"a.jpg\">`","`<img src=\"a.jpg\" alt=\"وصف\">`","`<pic url=\"a.jpg\">`"],2,"باستخدام `img` و`src` و`alt`."],
+          [47,1,"الوسم المستخدم لإنشاء عنصر واحد داخل قائمة مرتبة أو غير مرتبة هو:",["`<ul>`","`<ol>`","`<li>`","`<dl>`"],2,"`List Item`."],
+          [48,1,"أي وسم يُستخدم لتعريف خلية عنوان (رأس عمود) في جدول `HTML`؟",["`<tr>`","`<td>`","`<th>`","`<table>`"],2,"تظهر بخط عريض ومحاذاة وسطية افتراضياً."],
+          [49,1,"القيمة الصحيحة للخاصية `type` لإنشاء زر يرسل بيانات الاستمارة إلى الخادم هي:",["`reset`","`submit`","`radio`","`text`"],1,"أما `reset` فيمسح البيانات."],
+          [50,1,"لإنشاء قائمة منسدلة يختار منها المستخدم عنصراً في الاستمارة نستخدم الوسم:",["`<input>`","`<textarea>`","`<select>`","`<fieldset>`"],2,"وتوضع خياراتها بداخل `<option>`."],
+          [51,1,"تُستخدم السمة `action` في وسم `<form>` من أجل:",["تحديد لون خلفية الاستمارة","تحديد عنوان الصفحة/الخادم الذي تُرسل إليه البيانات","مسح الحقول","تحديد حجم الخط"],1,"بينما `method` تحدد طريقة الإرسال."],
+          [52,1,"أي مما يلي يمثل العنصر الصحيح في `HTML5` لتضمين مقطع مرئي؟",["`<movie>`","`<media>`","`<video>`","`<clip>`"],2,"ويدعم سمة `controls`."],
+          [53,1,"ما هي التركيبة الصحيحة لقاعدة `CSS`؟",["`selector (property=value)`","`selector { property: value; }`","`{selector: property, value}`","`selector [property; value]`"],1,"المحدد ثم أقواس معقوفة ونقطتان وفاصلة منقوطة."],
+          [54,1,"لتطبيق تنسيق `CSS` على عنصر واحد فريد يملك المعرّف `id=\"header\"` نكتب المحدد:",["`.header`","`#header`","`header`","`*header`"],1,"الرمز `#` خاص بـ `ID`."],
+          [55,1,"أي خاصية في `CSS` تُستخدم لتغيير لون النص نفسه؟",["`font-color`","`text-color`","`color`","`background-color`"],2,"`color` فقط."],
+          [56,1,"لإزالة الخط السفلي الافتراضي تحت الروابط التشعبية نستخدم:",["`text-align: none;`","`text-decoration: none;`","`font-style: normal;`","`border: none;`"],1,"تتحكم بزخرفة النص."],
+          [57,1,"الخاصية المسؤولة عن تحديد نوع أو عائلة الخط في `CSS` هي:",["`font-size`","`font-style`","`font-family`","`font-weight`"],2,"مثال: `font-family: Arial;`."],
+          [58,1,"لتحديد المسافة الفاصلة بين محتوى العنصر وحدوده `(Border)` من الداخل نستخدم:",["`margin`","`padding`","`width`","`height`"],1,"الهوامش الداخلية."],
+          [59,1,"الاختصار الصحيح لتحديد عرض ونوع ولون الحدود معاً في `CSS` هو:",["`border: 2px solid #000;`","`border-all: 2px;`","`line: 2px solid;`","`margin: 2px solid;`"],0,"الترتيب: العرض، النوع، اللون."],
+          [60,1,"ما رمز التعليق الصحيح داخل ملف `CSS`؟",["`<!-- تعليق -->`","`// تعليق`","`/* تعليق */`","`# تعليق`"],2,"يُستخدم لشرح الأكواد."],
+          [61,2,"المرحلة الأولى الصحيحة ضمن خطة بناء أي موقع ويب قبل التصميم والبرمجة هي:",["رفع الموقع للاستضافة","تحديد الهدف والجمهور المستهدف والتخطيط","شراء إعلانات","حذف الصفحات"],1,"التخطيط الجيد يحدد بنية الموقع."],
+          [62,2,"أي مما يلي يمثل اللون الأحمر في النظام الست عشري `(Hex)`؟",["`#00FF00`","`#0000FF`","`#FF0000`","`#FFFFFF`"],2,"RRGGBB: أقصى قيمة للأحمر."],
+          [63,2,"الوسم المستخدم لإدراج مربع نص متعدد الأسطر في الاستمارة (مثل حقل الملاحظات) هو:",["`<input type=\"text\">`","`<textarea>`","`<select>`","`<label>`"],1,"يقبل عدة أسطر."],
+          [64,2,"الخاصية التي تجعل الرابط يفتح في نافذة أو لسان متصفح جديد هي:",["`target=\"_blank\"`","`target=\"_self\"`","`rel=\"open\"`","`href=\"new\"`"],0,"`target=\"_blank\"`."],
+          [65,2,"لدمج ثلاث خلايا متجاورة في نفس الصف داخل جدول `HTML` نكتب:",["`rowspan=\"3\"`","`colspan=\"3\"`","`merge=\"3\"`","`span=\"3\"`"],1,"تدمج الأعمدة أفقياً."],
+          [66,2,"لتحديد عنوان مختصر للجدول يظهر أعلى الجدول نستخدم الوسم:",["`<title>`","`<caption>`","`<legend>`","`<thead>`"],1,"يوضع داخل `<table>`."],
+          [67,2,"أي قيمة لسمة `method` في الاستمارة هي الأنسب والأكثر أماناً لإرسال كلمات المرور والبيانات الكبيرة؟",["`GET`","`POST`","`SEND`","`PUSH`"],1,"لا تُظهر البيانات في شريط العنوان."],
+          [68,2,"لإظهار أزرار التشغيل وإيقاف الفيديو والتحكم بالصوت في عنصر `<video>` نضيف السمة:",["`play`","`controls`","`show`","`buttons`"],1,"ضرورية للتحكم التفاعلي."],
+          [69,2,"أي مما يلي يُعد مثالاً على الكتابة الصحيحة للتنسيق المضمّن `(Inline CSS)`؟",["`<p css=\"color:red\">`","`<p style=\"color: red;\">`","`<p class=\"color:red\">`","`<style p=\"red\">`"],1,"باستخدام السمة `style`."],
+          [70,2,"لربط ملف `CSS` خارجي باسم `style.css` بصفحة `HTML` نكتب داخل `<head>`:",["`<style src=\"style.css\">`","`<link rel=\"stylesheet\" href=\"style.css\">`","`<css href=\"style.css\">`","`<a href=\"style.css\">`"],1,"عبر وسم `<link>`."],
+          [71,2,"الرمز المستخدم لاختيار فئة `(Class)` معرّفة باسم `box` في `CSS` هو:",["`#box`","`.box`","`*box`","`box:`"],1,"الفئة يمكن تطبيقها على عدة عناصر."],
+          [72,2,"لتكوين خلفية لا تتكرر كصورة داخل الصفحة نضبط الخاصية:",["`background-image: none;`","`background-repeat: no-repeat;`","`background-size: 0;`","`border-repeat: none;`"],1,"تمنع تكرار الصورة أفقياً وعمودياً."],
+          [73,2,"لجعل النص مائلاً باستخدام `CSS` نكتب:",["`font-weight: italic;`","`font-style: italic;`","`text-decoration: italic;`","`font-family: italic;`"],1,"`font-style` تتحكم بالميلان."],
+          [74,2,"الحالة الزائفة التي تغيّر تنسيق الرابط عند مرور مؤشر الفأرة فوقه هي:",["`a:link`","`a:visited`","`a:hover`","`a:active`"],2,"مفيدة للتفاعل البصري."],
+          [75,2,"لإزالة النقاط أو الأرقام بجانب عناصر القائمة `<ul>` أو `<ol>` نستخدم:",["`list-style-type: none;`","`text-decoration: none;`","`display: none;`","`margin: 0;`"],0,"شائعة في القوائم الأفقية."],
+          [76,2,"في `CSS`، ما تأثير `border-style: dashed;` على حد العنصر؟",["حد متصل عادي","حد منقط بدوائر","حد متقطع بشرطات","بلا حدود"],2,"أما `dotted` فمنقط و`solid` متصل."],
+          [77,2,"أي مما يلي يحدد عرض العنصر بـ `300` بكسل وارتفاعه بـ `150` بكسل؟",["`size: 300px 150px;`","`width: 300px; height: 150px;`","`length: 300px; tall: 150px;`","`box: 300x150;`"],1,"خصائص الطول والعرض."],
+          [78,2,"لإنشاء مسافة إزاحة للسطر الأول من كل فقرة بمقدار `20px` نستخدم:",["`text-align: 20px;`","`text-indent: 20px;`","`padding-top: 20px;`","`font-size: 20px;`"],1,"مفيدة لتنسيق الفقرات."],
+          [79,2,"لتغيير لون خلفية خلايا الجدول فقط عند تنسيق الجداول نستخدم المحدد والخاصية:",["`table { color: ... }`","`td, th { background-color: ... }`","`tr { border-color: ... }`","`td { font-color: ... }`"],1,"تلوّن خلفية الخلايا."],
+          [80,2,"ما الفرق الأساسي بين `padding: 10px;` و`margin: 10px;`؟",["لا فرق بينهما","`padding` تزيد حجم الخط و`margin` تخفي الحدود","`padding` فراغ داخلي بين النص والحد و`margin` فراغ خارجي بعد الحد","كلاهما يُستخدم مع الجداول فقط"],2,"قاعدة نموذج الصندوق."]
+        ],
+        essay: [
+          [81,1,"اذكر الفرق بين «صفحة الويب» `(Webpage)` و«موقع الويب» `(Website)` وما المقصود بـ `URL`؟","صفحة الويب ملف واحد يُعرض في المتصفح، وموقع الويب مجموعة صفحات مترابطة تحت نطاق واحد. أما `URL` فهو العنوان الكامل والفريد للوصول إلى صفحة أو مورد على الإنترنت."],
+          [82,1,"اشرح الفرق بين «الاستضافة» `(Web Hosting)` و«اسم النطاق» `(Domain Name)`.","اسم النطاق هو العنوان النصي السهل للموقع (مثل `example.com`)، أما الاستضافة فهي المساحة التخزينية على خادم متصل بالإنترنت تُحفظ فيها ملفات الموقع."],
+          [83,1,"اكتب الهيكل الأساسي لأبسط صفحة `HTML5` موضحاً وظيفة كل وسم رئيسي.","`<!DOCTYPE html>` (تعريف نوع المستند)، `<html>` (جذر الصفحة)، `<head>` (يضم `<title>` والبيانات التعريفية)، و`<body>` (المحتوى المرئي للمستخدم)."],
+          [84,1,"ما الفرق بين القوائم غير المرتبة `<ul>` والقوائم المرتبة `<ol>`؟ وأي وسم يُستخدم لعناصرهما؟","`<ul>` تعرض العناصر بنقاط أو رموز بدون ترتيب رقمي، و`<ol>` تعرضها بترقيم متسلسل (أرقام أو حروف)، ويُستخدم الوسم `<li>` لتحديد كل عنصر داخل كليهما."],
+          [85,1,"اذكر الوسوم الأساسية الأربعة لبناء جدول في `HTML` مع توضيح وظيفة كل وسم.","`<table>` (حاوية الجدول)، `<tr>` (تعريف صف)، `<th>` (خلية رأس/عنوان)، و`<td>` (خلية بيانات عادية)."],
+          [86,1,"قارن بين حقلي الإدخال `radio` و`checkbox` في استمارات `HTML`.","أزرار `radio` تتيح اختيار خيار واحد فقط من المجموعة، بينما مربعات `checkbox` تتيح تحديد عدة خيارات أو إلغاء تحديدها في نفس الوقت."],
+          [87,1,"اذكر ثلاث قواعد أساسية يجب الالتزام بها عند كتابة شيفرة `XHTML`.","كتابة أسماء الوسوم والسمات بأحرف صغيرة، إغلاق جميع الوسوم المفتوحة، وضع قيم السمات بين علامتي تنصيص، والتداخل السليم للوسوم."],
+          [88,1,"عدد الطرق الثلاث لكتابة شيفرة `CSS` مع ذكر متى يُفضل استخدام كل طريقة.","(1) داخل الوسم `Inline`: لتنسيق سريع لعنصر وحيد. (2) داخل `<head>` `Internal`: لصفحة واحدة. (3) في ملف مستقل `.css` `External`: الأفضل لتوحيد التصميم بين عدة صفحات."],
+          [89,1,"ما الفرق بين المحدد بالفئة `(Class)` والمحدد بالمعرّف `(ID)` في `CSS`؟","الفئة تُكتب بنقطة `.` ويمكن إعادة استخدامها مع عدة عناصر في الصفحة، أما المعرّف فيُكتب بـ `#` ويُستخدم لتمييز عنصر واحد فريد داخل الصفحة."],
+          [90,1,"اشرح وظيفة كل من الخصائص التالية في `CSS`: `border-collapse`، و`padding`، و`margin`.","`border-collapse` تدمج حدود خلايا الجدول المتجاورة. `padding` تحدد الهامش الداخلي بين المحتوى والحدود. `margin` تحدد الهامش الخارجي بين العنصر والعناصر المجاورة."],
+          [91,2,"اذكر أربعة من الأسس التي يجب مراعاتها عند تصميم موقع ويب ناجح.","وضوح الهدف والجمهور، سهولة التصفح والتنقل، تناسق الألوان والخطوط المقروءة، سرعة التحميل، وتجاوب التصميم مع أحجام الشاشات المختلفة."],
+          [92,2,"اشرح الفرق بين البروتوكولين `HTTP` و`HTTPS` وأهمية ذلك في الاستمارات الإلكترونية.","`HTTP` ينقل البيانات بشكل غير مشفر، أما `HTTPS` فيشفر الاتصال لحماية كلمات المرور والبيانات الحساسة التي يرسلها المستخدم عبر الاستمارات."],
+          [93,2,"ما المقصود بـ `Upload` و`Download`؟ وما دورهما في التعامل مع مواقع الويب؟","`Upload` هو رفع ملفات من جهاز المستخدم إلى الخادم (مثل نشر ملفات الموقع أو إرسال مرفق)، و`Download` هو تنزيل الملفات من الخادم إلى جهاز المستخدم."],
+          [94,2,"اكتب شيفرة `HTML` لرابط تشعبي يفتح موقعاً آخر في تبويب جديد، وشيفرة لإدراج صورة مع نص بديل.","الرابط: `<a href=\"https://example.com\" target=\"_blank\">زيارة الموقع</a>` والصورة: `<img src=\"photo.jpg\" alt=\"وصف الصورة\">`."],
+          [95,2,"اشرح الفرق بين `colspan` و`rowspan` في الجداول مع مثال سريع لاستخدام كل منهما.","`colspan=\"2\"` تدمج خليتين أفقياً في نفس الصف (مثل عنوان يمتد فوق عمودين)، و`rowspan=\"2\"` تدمج خليتين رأسياً عبر صفين متتاليين."],
+          [96,2,"ما وظيفة سمة `action` وسمة `method` داخل وسم `<form>`؟ وما الفرق بين `GET` و`POST`؟","`action` تحدد المسار المستلم للبيانات و`method` طريقة الإرسال؛ `GET` تمرر البيانات في شريط العنوان للبيانات البسيطة، و`POST` ترسلها مخفية داخل جسم الطلب وهي الأنسب لكلمات المرور."],
+          [97,2,"اذكر عنصرين جديدين أضافتهما `HTML5` للوسائط المتعددة مع توضيح فائدة سمة `controls`.","العنصر `<video>` للفيديو والعنصر `<audio>` للصوت؛ وسمة `controls` تُظهر للمستخدم أزرار التشغيل والإيقاف وشريط التقدم ومستوى الصوت."],
+          [98,2,"اكتب قاعدة `CSS` لتنسيق فقرة `p` بحيث يكون لون النص `#23272a` وحجمه `16px` ومحاذاة النص وسطية ولون الخلفية `#e6f4f6`.","`p { color: #23272a; font-size: 16px; text-align: center; background-color: #e6f4f6; }`"],
+          [99,2,"اشرح الحالات الأربع لتنسيق الروابط التشعبية في `CSS`.","`a:link` (رابط لم يُزر)، `a:visited` (رابط تمت زيارته)، `a:hover` (عند مرور مؤشر الفأرة فوقه)، و`a:active` (أثناء الضغط عليه)."],
+          [100,2,"ما فائدة استخدام الوسم `<div>` في بناء وتصميم صفحات الويب باستخدام `CSS`؟","يُستخدم كحاوية كتلية لتجميع عناصر مرتبطة معاً في أقسام منطقية (مثل الترويسة، القائمة، المحتوى، التذييل) ليسهل تنسيقها وتحديد أبعادها وهوامشها وخلفيتها."]
+        ]
+      },
+      {
+        id: "systems_analysis",
+        storageKey: "durrat_exam_v2_systems_analysis",
+        title: "تحليل وتصميم النظم",
+        short: "تحليل وتصميم النظم",
+        subtitle: "مراجعة شاملة للأبواب الخمسة: المفاهيم الأساسية، الدراسة التمهيدية، التحليل، التصميم، التنفيذ والتوثيق",
+        icon: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4"/></svg>',
+        tf: [
+          [1,1,"النظام هو مجموعة من العناصر أو الأجزاء المترابطة والمتفاعلة التي تعمل معاً لتحقيق هدف مشترك.",true,"التعريف الأساسي للنظام."],
+          [2,1,"تقتصر الأجزاء الرئيسية لأي نظام على المدخلات والمخرجات فقط دون حاجة للمعالجة.",false,"تشمل المدخلات والمعالجة والمخرجات والتغذية الراجعة والرقابة."],
+          [3,1,"التغذية الراجعة `(Feedback)` هي المعلومات المرتدة عن أداء النظام ومخرجاته لتصحيح الانحرافات وتحسين العمل.",true,"ضرورية لاستقرار وضبط النظام."],
+          [4,1,"النظام الفرعي `(Subsystem)` هو جزء أصغر يعمل بشكل مستقل تماماً ولا يرتبط بأهداف النظام الشامل.",false,"هو جزء من النظام الشامل ويتفاعل مع بقية الأنظمة الفرعية لتحقيق هدفه."],
+          [5,1,"تقتصر مكونات نظام المعلومات الحاسوبي على الأجهزة المادية والبرمجيات فقط.",false,"تشمل أيضاً البيانات والإجراءات والأفراد (المستخدمين)."],
+          [6,1,"محلل النظم لا يحتاج إلى مهارات تواصل شخصية طالما كان يتقن البرمجة فقط.",false,"التواصل الفعال مع المستخدمين والإدارة من أهم الصفات الشخصية لمحلل النظم."],
+          [7,1,"تبدأ دورة حياة النظام `(SDLC)` بمرحلة «الدراسة التمهيدية» وتنتهي بمرحلة «التنفيذ» دون أي صيانة.",false,"تضم مرحلة الصيانة والتقييم كمرحلة خامسة مستمرة."],
+          [8,1,"تركز «دراسة الجدوى الاقتصادية» على مقارنة التكاليف المتوقعة للنظام بالعوائد والفوائد المرجوة منه.",true,"لتحديد ما إذا كان المشروع مجدياً مالياً."],
+          [9,1,"يُعد «مخطط جانت» `(Gantt Chart)` وسيلة لجدولة المشروع ومتابعة مواعيد بداية ونهاية المهام زمنياً.",true,"يُستخدم بكثرة في إدارة مشاريع النظم."],
+          [10,1,"يُعد الاستبيان الوسيلة الوحيدة لجمع البيانات والحقائق في مرحلة الدراسة التحليلية.",false,"هناك أيضاً المقابلات، البحث في السجلات والوثائق، والملاحظة."],
+          [11,1,"تتميز المقابلة الشخصية بقدرتها على إزالة الغموض وتوضيح الأسئلة مباشرة أثناء جمع المتطلبات.",true,"لكنها أكثر تكلفة وتستهلك وقتاً أطول."],
+          [12,1,"في مخطط تدفق البيانات `(DFD)`، يمثل «السهم» مخزن البيانات `(Data Store)` الذي تُحفظ فيه السجلات.",false,"السهم يمثل تدفق البيانات، أما المخزن فيُمثل بخطين متوازيين أو مستطيل مفتوح."],
+          [13,1,"يُستخدم «قاموس البيانات» `(Data Dictionary)` لتوثيق تعريفات ومواصفات عناصر البيانات وتدفقاتها ومخازنها.",true,"يمنع التباس المصطلحات بين فريق التحليل والتصميم."],
+          [14,1,"تشمل مرحلة «التصميم التفصيلي» تصميم المخرجات والمدخلات والملفات وقواعد البيانات وإجراءات المعالجة.",true,"وتُنفذ بعد التصميم العام."],
+          [15,1,"عملية «الترميز» `(Coding)` عند تصميم المدخلات تساعد في تقليل أخطاء الإدخال وتسهيل البحث والفرز.",true,"مثل أرقام الطلبة والموظفين."],
+          [16,1,"التحقق من صحة المدخلات `(Validation)` يُجرى بعد طباعة التقارير النهائية فقط.",false,"يجب التحقق أثناء أو فور إدخال البيانات لمنع انتقال الأخطاء."],
+          [17,1,"يُعد «التحول الفوري/المباشر» أقل أساليب التحول مخاطرةً وأعلاها تكلفةً.",false,"المباشر أعلى مخاطرة وأقل تكلفة؛ المتوازي هو الأقل مخاطرة."],
+          [18,1,"يتضمن «التحول المتوازي» تشغيل النظام القديم والجديد معاً لفترة من الزمن لمقارنة النتائج.",true,"يضمن أمان الانتقال عند وجود أخطاء."],
+          [19,1,"تدريب المستخدمين على النظام الجديد يُعد من النشاطات الأساسية لمرحلة التنفيذ.",true,"لضمان نجاح التشغيل الفعلي."],
+          [20,1,"يُعد التوثيق `(Documentation)` عملاً ثانوياً لا أهمية له بعد تشغيل النظام.",false,"هو ضروري للصيانة والتطوير وتدريب المستخدمين الجدد."],
+          [21,2,"يُقصد بالنظام المفتوح النظام الذي يتفاعل مع بيئته الخارجية بتبادل البيانات أو الموارد.",true,"معظم نظم المعلومات الإدارية مفتوحة."],
+          [22,2,"يتحقق مفهوم «مشاركة الفريق متعدد التخصصات» عندما يضم فريق تحليل النظم المحللين والمبرمجين وممثلين عن المستخدمين.",true,"يرفع جودة المتطلبات وتقبل النظام."],
+          [23,2,"لا حاجة لتقديم «طلب بدء المشروع» عند اقتراح تطوير نظام معلومات جديد.",false,"هو الخطوة الرسمية الأولى لبدء الدراسة التمهيدية."],
+          [24,2,"تهتم «دراسة الجدوى الفنية» بتوفر الأجهزة والبرمجيات والخبرات التقنية اللازمة لبناء النظام.",true,"تقيس القابلية التقنية للتنفيذ."],
+          [25,2,"تهتم «دراسة الجدوى التشغيلية» بمدى تقبل الموظفين والمستخدمين للنظام وتوافقه مع إجراءات العمل.",true,"مهمة لضمان عدم رفض النظام بعد تسليمه."],
+          [26,2,"يُعد الاستبيان أنسب من المقابلات عندما نريد جمع آراء عدد كبير جداً من الأشخاص الموزعين جغرافياً بتكلفة أقل.",true,"يوفر وقت وجهد فريق التحليل."],
+          [27,2,"من عيوب المقابلة أنها لا توفر أي معلومات غير لفظية أو إشارات حول انطباعات الموظف.",false,"العكس صحيح، المقابلة تكشف الانطباعات بينما الاستبيان لا يكشفها."],
+          [28,2,"يساعد البحث في السجلات والوثائق على فهم الوضع الحالي وتاريخ النظام وإجراءاته الرسمية.",true,"مثل الفواتير والتقارير القديمة."],
+          [29,2,"يُمثّل النظام بأكمله كعملية واحدة فقط في المخطط التفصيلي `DFD` وليس في المخطط السياقي.",false,"في المخطط السياقي `(Context Diagram)` يُمثّل النظام كعملية واحدة."],
+          [30,2,"تساعد خرائط تدفق الإجراءات على تتبع سير المستندات والخطوات داخل الأقسام المختلفة.",true,"تُوضح مواطن الازدواجية والاختناق."],
+          [31,2,"تهدف مرحلة الدراسة التحليلية إلى الإجابة عن سؤال «كيف يُبرمج النظام؟» أكثر من «ماذا يجب أن يفعل النظام؟».",false,"التحليل يركز على «ماذا» والتصميم والبرمجة على «كيف»."],
+          [32,2,"تسبق خطوة تحديد وسائط الإخراج مناسبةً عملية إعداد نماذج ومواصفات المخرجات في التصميم.",true,"يحدد هل المخرج شاشة أم تقرير مطبوع أم ملف."],
+          [33,2,"لا توجد فرق بين «المخرجات الداخلية» و«مخرجات عمليات الحاسوب» لأن كل التقارير تُسلّم للإدارة العليا فقط.",false,"المخرجات الداخلية تدور بين أنشطة النظام أو للأقسام المعنية، وتصنَّف وفق مستخدمها وهدفها."],
+          [34,2,"يحتفظ الملف الرئيسي `(Master File)` بالبيانات الثابتة نسبياً مثل بيانات الطلاب أو الموظفين.",true,"أما ملف المعاملات فيحتفظ بالأحداث اليومية المؤقتة."],
+          [35,2,"لا يُعد تصميم قواعد البيانات جزءاً من مرحلة تصميم النظام.",false,"هو ركن أساسي في التصميم التفصيلي."],
+          [36,2,"تُستخدم «الموجهات» `(Prompts)` في شاشات الإدخال لإرشاد المستخدم حول نوع البيانات المطلوبة في كل حقل.",true,"تقلل الأخطاء وترفع سهولة الاستخدام."],
+          [37,2,"تشمل مرحلة التنفيذ اختبار النظام البرمجي الجديد وتركيب الأجهزة وملحقاتها.",true,"إضافة إلى التدريب والتحول."],
+          [38,2,"التحول التدريجي `(Phased)` يعني إيقاف جميع أقسام المؤسسة عن النظام القديم في لحظة واحدة.",false,"يطبق النظام على أجزاء أو أقسام متتالية."],
+          [39,2,"يشمل «أمن الملفات» استخدام صلاحيات الوصول والنسخ الاحتياطي لحماية البيانات من الفقد أو العبث.",true,"مهم جداً في مرحلة التنفيذ والتشغيل."],
+          [40,2,"تُصنّف وثائق الدراسة التحليلية ضمن الوثائق الخاصة بمرحلة الصيانة فقط ولا تفيد في التصميم.",false,"هي الأساس المباشر الذي تبني عليه مرحلة التصميم."]
+        ],
+        mcq: [
+          [41,1,"أي مما يلي لا يُعد من المكونات الأساسية لأي نظام معلومات حاسوبي؟",["الأجهزة المادية","البرمجيات","الأثاث المكتبي","الأفراد والإجراءات"],2,"المكونات: أجهزة، برمجيات، بيانات، إجراءات، أفراد."],
+          [42,1,"المعلومات المرتدة من مخرجات النظام لضبط المدخلات والمعالجة تُعرف باسم:",["الحدود","التغذية الراجعة `(Feedback)`","التحول المتوازي","الترميز"],1,"تمكن النظام من التصحيح الذاتي."],
+          [43,1,"ما هو الترتيب الصحيح لمراحل دورة حياة النظام؟",["تصميم، تحليل، تنفيذ، تمهيدية، صيانة","تمهيدية، تحليلية، تصميم، تنفيذ، صيانة","تحليلية، تمهيدية، صيانة، تصميم، تنفيذ","تنفيذ، تصميم، تمهيدية، تحليلية، صيانة"],1,"الترتيب القياسي للمنهج."],
+          [44,1,"المسؤول الرئيسي عن دراسة مشاكل النظام الحالي وجمع المتطلبات واقتراح حلول تطويرية هو:",["مدخل البيانات","محلل النظم","فني الكهرباء","المستخدم النهائي فقط"],1,"يقود مرحلة التحليل والتصميم."],
+          [45,1,"دراسة الجدوى التي تقيس تكلفة المشروع مقابل الأرباح أو الوفورات المتوقعة هي:",["الجدوى الفنية","الجدوى التشغيلية","الجدوى الاقتصادية","الجدوى القانونية"],2,"تركز على الجانب المالي."],
+          [46,1,"الأداة المخصصة لتوضيح المهام والفترات الزمنية لكل نشاط على محور أفقي زمني هي:",["مخطط تدفق البيانات","مخطط جانت `(Gantt)`","قاموس البيانات","الاستبيان"],1,"أشهر أداة لجدولة المشاريع."],
+          [47,1,"الوسيلة الأنسب لجمع البيانات من مئات الموظفين الموزعين في عدة فروع بأقل تكلفة هي:",["المقابلة الفردية لكل موظف","الاستبيان `(Questionnaire)`","التجربة المباشرة","التوثيق النهائي"],1,"يُوزع على نطاق واسع بسهولة."],
+          [48,1,"أي رمز يُستخدم في مخطط تدفق البيانات `(DFD)` لتمثيل «المعالجة/العملية» `(Process)`؟",["السهم","دائرة أو مستطيل بحواف دائرية","خطان متوازيان فقط","مثلث"],1,"يتحول فيه المدخل إلى مخرج."],
+          [49,1,"الرمز الذي يمثّل الجهة التي تُرسل البيانات للنظام أو تستقبلها منه من خارج حدوده في `DFD` هو:",["الكيان الخارجي `(External Entity)`","العملية","التدفق","المخزن"],0,"يُرسَم عادةً كمستطيل."],
+          [50,1,"الأداة التي تضم أسماء وأنواع وأطوال وأوصاف جميع عناصر البيانات في النظام هي:",["مخطط جانت","قاموس البيانات `(Data Dictionary)`","دليل التركيب","خطة التدريب"],1,"مرجع موحد للبيانات."],
+          [51,1,"أول خطوة من خطوات مرحلة الدراسة التحليلية بعد تحديد المتطلبات هي:",["كتابة كود البرنامج","جمع الحقائق والبيانات والمعلومات","تركيب الأجهزة","إلغاء النظام القديم"],1,"لفهم الواقع الحالي بدقة."],
+          [52,1,"في تصميم المخرجات، يُقصد بـ «التقارير الاستثنائية» التقارير التي تصدر:",["كل صباح تلقائياً","عند حدوث حالة غير طبيعية أو تجاوز حد معين","مرة واحدة في السنة فقط","عند بدء المشروع"],1,"مثل انخفاض المخزون عن حد الطلب."],
+          [53,1,"من مزايا نظام الترميز الجيد للبيانات:",["زيادة حجم البيانات بشكل غير ضروري","صعوبة التوسع مستقبلاً","الاختصار وسهولة الإدخال والبحث والدقة","استخدام رموز عشوائية بلا معنى"],2,"يرفع كفاءة المعالجة."],
+          [54,1,"الفحص الذي يتأكد من أن قيمة «العمر» المدخلة تقع مثلاً بين 18 و65 يُسمى:",["فحص النوع","فحص النطاق `(Range Check)`","فحص الترميز","فحص التشفير"],1,"يتحقق من الحدود الدنيا والعليا."],
+          [55,1,"يُعد الملف الذي يُستخدم لتسجيل الحركات اليومية (مثل المبيعات والفواتير) قبل تحديث الملف الرئيسي:",["ملف المعاملات `(Transaction File)`","الملف المرجعي الدائم","دليل المستخدم","مخطط السياق"],0,"بياناته متجددة باستمرار."],
+          [56,1,"قاعدة البيانات التي تُنظم البيانات فيها على هيئة جداول مترابطة بصفوف وأعمدة هي:",["الهرمية","الشبكية","العلائقية `(Relational)`","النصية البسيطة"],2,"الأكثر انتشاراً."],
+          [57,1,"إجراء تجربة البرنامج على بيانات حقيقية أو تجريبية لاكتشاف الأخطاء قبل التشغيل الفعلي يُسمى:",["الترميز","اختبار النظام `(Testing)`","جدولة المشروع","التحليل السياقي"],1,"ضمن مرحلة التنفيذ."],
+          [58,1,"طريقة التحول التي تتضمن تشغيل النظام الجديد والقديم معاً لفترة للمقارنة والتحقق هي:",["التحول الفوري","التحول المتوازي `(Parallel)`","التحول الجزئي العشوائي","التحول بالاستبعاد"],1,"الأكثر أماناً والأعلى تكلفة."],
+          [59,1,"من أمثلة التهديدات التي تستدعي تطبيق «أمن الملفات»:",["تنظيم الجداول","الوصول غير المصرح به وفقدان البيانات","زيادة سرعة المعالج","تحسين واجهة المستخدم"],1,"تُعالج بالصلاحيات والنسخ الاحتياطي."],
+          [60,1,"إجراء تعديل أو تحسين على النظام بعد تسليمه لتصحيح خطأ ظهر أثناء العمل أو لمواكبة متطلبات جديدة يقع ضمن مرحلة:",["الدراسة التمهيدية","الصيانة `(Maintenance)`","التصميم العام","الاستبيان"],1,"مرحلة مستمرة طوال عمر النظام."],
+          [61,2,"النظام الذي لا يتفاعل مع بيئته الخارجية ولا يتبادل معها بيانات أو موارد يُسمى:",["النظام المفتوح","النظام المغلق `(Closed System)`","النظام الفرعي","النظام الشامل"],1,"مفهوم نظري نادراً ما يوجد في نظم الأعمال."],
+          [62,2,"أي نوع من نظم المعلومات يدعم تسجيل العمليات اليومية الروتينية كالمبيعات والرواتب؟",["نظم معالجة المعاملات `(TPS)`","نظم دعم القرار فقط","نظم الفنون","نظم الترفيه"],0,"تخدم المستوى التشغيلي."],
+          [63,2,"الوثيقة الرسمية التي تُقدَّم من إدارة معينة لطلب دراسة وتطوير نظام جديد تُسمى:",["تقرير الصيانة","طلب بدء المشروع","قاموس البيانات","دليل المستخدم"],1,"تنطلق بها الدراسة التمهيدية."],
+          [64,2,"إذا تبيّن أن الموظفين سيرفضون النظام الجديد بسبب تعقيده، فالمشكلة تتعلق بـ:",["الجدوى الاقتصادية","الجدوى التشغيلية","الجدوى الهندسية","التوثيق"],1,"تتعلق بعوامل المستخدمين والبيئة."],
+          [65,2,"في المقابلات الشخصية، الأسئلة التي تتيح للموظف الإجابة بحرية وبكلمات من عنده تُسمى:",["الأسئلة المغلقة","الأسئلة المفتوحة `(Open-ended)`","الأسئلة الرقمية","الأسئلة الثابتة"],1,"مفيدة لاستكشاف التفاصيل والآراء."],
+          [66,2,"من عيوب استخدام «الاستبيان» في جمع الحقائق:",["انخفاض التكلفة","إمكانية توزيعه على عدد كبير","انخفاض معدل الاستجابة أحياناً وغموض بعض الأسئلة","توفير الوقت"],2,"كما لا يعبر عن لغة الجسد."],
+          [67,2,"المخطط الذي يظهر النظام بأكمله كعملية واحدة فقط مع الكيانات الخارجية المرتبطة به هو:",["المخطط التفصيلي","المخطط السياقي `(Context Diagram)`","مخطط جانت","مخطط الشبكة"],1,"أعلى مستوى في `DFD`."],
+          [68,2,"أي مما يلي يمثل أحد مكونات وصف العنصر داخل «قاموس البيانات»؟",["سعر الشاشة","نوع البيانات وطولها ووصفها","اسم مصمم الغلاف","وقت الاستراحة"],1,"معلومات تعريفية لكل حقل."],
+          [69,2,"يُعد التقرير النهائي لمرحلة الدراسة التحليلية:",["وثيقة لا تُقرأ مرة أخرى","مخرج المرحلة الذي يُعرض لاعتماده قبل بدء التصميم","ملف برمجي تنفيذي","قائمة أسعار الأجهزة"],1,"يحسم المتطلبات المتفق عليها."],
+          [70,2,"المرحلة التي يُحوَّل فيها التصميم المنطقي إلى تصميم فعلي مفصّل للنماذج والشاشات والملفات هي:",["الدراسة التمهيدية","التصميم التفصيلي","التحول المباشر","جمع الحقائق"],1,"يتبع التصميم العام."],
+          [71,2,"أي مما يلي يُعد مثالاً على «وسائط الإخراج» في تصميم النظام؟",["لوحة المفاتيح","الماسح الضوئي","الطابعة وشاشة العرض","الفأرة"],2,"أما البقية فوسائط إدخال."],
+          [72,2,"فحص البيانات الذي يتحقق من أن حقل «رقم الهاتف» لا يحتوي على حروف أبجدية يُسمى:",["فحص النوع `(Type Check)`","فحص النسخ الاحتياطي","فحص الجدوى","فحص الهوامش"],0,"يضمن توافق نوع البيانات."],
+          [73,2,"نظام الترميز الذي يعطي كل صنف رقماً متسلسلاً بسيطاً مثل `1, 2, 3, 4` يُعرف بالترميز:",["التسلسلي `(Sequential)`","الدلالي المعقد","الصوتي","المشفر"],0,"بسيط لكنه لا يصف الصنف."],
+          [74,2,"العملية التي تتيح استرجاع سجلات محددة من قاعدة البيانات وفق شروط معينة هي:",["الاستعلام `(Query)`","الحذف الكامل","الترميز","التدريب"],0,"إحدى العمليات الرئيسية على القواعد."],
+          [75,2,"الخطوة الأولى الفعلية التي تحول مواصفات التصميم إلى برامج حاسوبية قابلة للتشغيل هي:",["برمجة/حوسبة النظام","جدولة المشروع","الاستبيان","دراسة الجدوى"],0,"تُنفيذ فيها الشيفرة البرمجية."],
+          [76,2,"طريقة التحول التي توقف النظام القديم وتفعّل الجديد فوراً في يوم محدد هي:",["التحول الفوري/المباشر","التحول المتوازي","التحول التدريجي","التحول التجريبي"],0,"تحمل مخاطرة عالية عند ظهور عطل."],
+          [77,2,"أي أسلوب تحول يُناسب مؤسسة ضخمة لديها فروع متعددة تريد تطبيق النظام فرعاً تلو الآخر؟",["التحول التدريجي `(Phased)`","التحول الفوري الكلي","إيقاف المؤسسة","عدم التدريب"],0,"يُقلل الصدمة والمخاطرة."],
+          [78,2,"العملية التي تُجرى بعد فترة من تشغيل النظام لمعرفة مدى تحقيقه للأهداف المخطط لها هي:",["تقييم أداء النظام","طلب بدء المشروع","كتابة الاستبيان","إنشاء مخطط جانت"],0,"تقارن الفعلي بالمخطط."],
+          [79,2,"إعطاء كل موظف صلاحية الوصول فقط للبيانات اللازمة لعمله يمثل مبدأ:",["النسخ العشوائي","التحكم بالوصول وصلاحيات المستخدمين","التحول الفوري","التوثيق المفتوح"],1,"يرفع أمن الملفات."],
+          [80,2,"تُعد وثائق «شاشات الإدخال وتخطيط التقارير وهياكل الملفات وقواعد البيانات» من:",["وثائق مرحلة التصميم","وثائق طلب المشروع","استبيانات المستخدمين","مسودات الصيانة"],0,"تساعد المبرمجين وفريق الصيانة."]
+        ],
+        essay: [
+          [81,1,"عرّف النظام، واذكر أربعة من أجزائه الرئيسية.","النظام مجموعة عناصر مترابطة تتفاعل لتحقيق هدف مشترك. أجزائه الرئيسية: المدخلات، المعالجة، المخرجات، التغذية الراجعة (المرتدة)، وعناصر التحكم والحدود."],
+          [82,1,"ما المقصود بـ «التغذية الراجعة» `(Feedback)` وما أهميتها في استقرار النظام؟","هي المعلومات المرتدة حول نتائج وأداء النظام وتقارن بالمعايير المحددة؛ وأهميتها اكتشاف الانحرافات والأخطاء وتعديل المدخلات أو المعالجة للحفاظ على تحقيق الأهداف."],
+          [83,1,"عدد المراحل الخمس لدورة حياة النظام `(SDLC)` بالترتيب.","(1) مرحلة الدراسة التمهيدية، (2) مرحلة الدراسة التحليلية (التفصيلية)، (3) مرحلة التصميم، (4) مرحلة تنفيذ النظام، (5) مرحلة الصيانة."],
+          [84,1,"اذكر أنواع دراسة الجدوى الثلاثة التي تُجرى في مرحلة الدراسة التمهيدية مع شرح مختصر لكل نوع.","الاقتصادية (التكاليف مقارنة بالعوائد)، الفنية (توافر الأجهزة والبرمجيات والمهارات)، والتشغيلية (مدى تقبل المستخدمين وتوافق النظام مع إجراءات العمل)."],
+          [85,1,"اذكر أربع وسائل لجمع الحقائق والبيانات في مرحلة الدراسة التحليلية.","المقابلات الشخصية، الاستبيانات، البحث في السجلات والوثائق، والبحث العام (الملاحظة الميدانية)."],
+          [86,1,"قارن بين «المقابلات» و«الاستبيانات» من حيث ميزة واحدة وعيب واحد لكل منهما.","المقابلات: ميزتها إزالة الغموض مباشرة وفهم الانطباعات، وعيبها ارتفاع التكلفة واستغراق الوقت. الاستبيانات: ميزتها جمع بيانات من عدد كبير بتكلفة قليلة، وعيبها ضعف الاستجابة أحياناً أو غموض الإجابات."],
+          [87,1,"ما هو مخطط تدفق البيانات `(DFD)`؟ وعدد رموزه الأربعة الرئيسية.","أداة رسومية توضح كيفية تدفق البيانات داخل النظام وتحويلها وتخزينها. رموزه: الكيان الخارجي، العملية/المعالجة، مخزن البيانات، وتدفق البيانات (السهم)."],
+          [88,1,"ما المقصود بـ «قاموس البيانات» `(Data Dictionary)`؟ واذكر اثنتين من محتوياته.","مستودع منظم يوثّق تعريفات ومواصفات كافة بيانات النظام. ومن محتوياته: اسم عنصر البيانات، نوعه (رقمي/نصي)، طوله، مصدره، وصفه، والقيم المسموح بها."],
+          [89,1,"اذكر الخطوات الأربع الأساسية لتصميم المخرجات في مرحلة التصميم التفصيلي.","(1) تعريف عناصر المخرجات ومفرداتها، (2) تحديد وسائط الإخراج المناسبة، (3) تصميم مواصفات المخرجات، (4) إعداد نماذج توضيحية لمواصفات التقارير/المخرجات."],
+          [90,1,"اشرح الفرق بين «التحول الفوري» و«التحول المتوازي» عند تشغيل النظام الجديد.","الفوري يوقف القديم ويشغل الجديد مباشرةً (أقل تكلفة وأعلى مخاطرة). المتوازي يشغّل النظامين معاً لفترة للمقارنة والتحقق قبل الاستغناء عن القديم (أقل مخاطرة وأعلى تكلفة)."],
+          [91,2,"اذكر أربع صفات شخصية أو مهنية يجب توفرها في محلل النظم الناجح.","القدرة على التواصل والاستماع الجيد، التفكير التحليلي والمنطقي، الإلمام بالعمل الإداري والتقني، القدرة على العمل ضمن فريق، وحل المشكلات."],
+          [92,2,"لماذا يُفضل تشكيل فريق العمل في مشاريع النظم من عناصر وتخصصات متعددة؟","لأن دمج خبرات المحللين والمبرمجين ومديري الأقسام والمستخدمين يضمن شمولية فهم المتطلبات، واكتشاف المعوقات مبكراً، وزيادة تقبل النظام عند التطبيق."],
+          [93,2,"ما الفرق بين «مخطط جانت» و«جدول الخط الزمني» كوسائل لجدولة المشروع؟","مخطط جانت يعرض المهام كأشرطة أفقية مقابل الزمن لسهولة تتبع التداخل والتقدم بصرياً، بينما جدول الخط الزمني يعرض قائمة المهام وتواريخ بدايتها ونهايتها ومدتها في شكل جدولي."],
+          [94,2,"اذكر الفرق بين المخطط السياقي `(Context Diagram)` والمخطط التفصيلي في `DFD`.","السياقي يظهر النظام بأكمله كعملية واحدة رئيسية مع الكيانات الخارجية، بينما التفصيلي يفكّك تلك العملية إلى عمليات فرعية ومخازن بيانات وتدفقات داخلية أدق."],
+          [95,2,"عدد ثلاث فوائد رئيسية لاستخدام خرائط تدفق الإجراءات في تحليل النظم.","تسهيل فهم إجراءات العمل الحالية، كشف مواطن التكرار والاختناق والبطء، وتقديم أداة بصرية واضحة للمناقشة بين المحلل والمستخدمين."],
+          [96,2,"اشرح مفهوم «الترميز» `(Coding)` عند تصميم المدخلات واذكر اثنتين من مزايا نظام الترميز الجيد.","تمثيل البيانات أو الأصناف برموز مختصرة من أرقام أو حروف. ومن مزاياه: اختصار الإدخال والتخزين، تقليل الأخطاء، سهولة الفرز والبحث، والقابلية للتوسع."],
+          [97,2,"اذكر ثلاث وسائل للتحقق من صحة المدخلات `(Validation)` لمنع إدخال بيانات خاطئة.","فحص نوع البيانات (رقم/نص)، فحص النطاق (بين حد أدنى وأعلى)، فحص الاكتمال (عدم ترك الحقل فارغاً)، وفحص مطابقة القيمة مع قائمة/رمز صالح."],
+          [98,2,"ما الفرق بين «الملف الرئيسي» `(Master File)` و«ملف المعاملات» `(Transaction File)`؟","الملف الرئيسي يحفظ بيانات أساسية شبه ثابتة (كأسماء الطلاب وبياناتهم)، بينما ملف المعاملات يسجل الأحداث والحركات المتكررة (كالدفعات أو الغياب) لتحديث الملف الرئيسي."],
+          [99,2,"عدد أربع عمليات رئيسية يمكن إجراؤها داخل قاعدة البيانات.","إضافة سجلات جديدة، تعديل/تحديث البيانات، حذف السجلات، البحث والاستعلام، والفرز واستخراج التقارير."],
+          [100,2,"ما أهمية «التوثيق» `(Documentation)`؟ واذكر نوعين من تصنيفه.","أهميته: حفظ سجل دقيق للنظام يسهل الصيانة والتطوير وتدريب الموظفين الجدد ويقلل الاعتماد على الأشخاص. ومن تصنيفاته: وثائق الدراسة التحليلية، ووثائق مرحلة التصميم، وأدلة التشغيل والمستخدم."]
+        ]
+      },
+      {
+        id: "computer_networks",
+        storageKey: "durrat_exam_v2_computer_networks",
+        title: "شبكات الحاسوب",
+        short: "شبكات الحاسوب",
+        subtitle: "مراجعة شاملة للأبواب الثمانية: مقدمة، الأنواع ووسائط النقل، التركيب البنائي، الإنترنت، البروتوكولات، البرمجيات، الأمن، والعملي",
+        icon: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="5" y2="16"/><line x1="12" y1="8" x2="19" y2="16"/><line x1="8" y1="19" x2="16" y2="19"/></svg>',
+        tf: [
+          [1,1,"شبكة الحاسوب هي ربط جهازي حاسوب أو أكثر معاً بهدف تبادل البيانات والمشاركة في الموارد.",true,"سواء عبر كوابل أو اتصال لاسلكي."],
+          [2,1,"في المشاركة «للقراءة فقط» `(Read only)` يستطيع المستخدم تعديل الملف وحذفه على الشبكة بحرية.",false,"يمكنه القراءة/العرض فقط؛ التعديل متاح في المشاركة الكلية `Full sharing`."],
+          [3,1,"الحاسوب المستقل `(Standalone Computer)` هو جهاز متصل بالشبكة ويعتمد على الخادم في عمله.",false,"هو جهاز غير متصل بأي شبكة ويعمل بمفرده."],
+          [4,1,"يُطلق مصطلح `Server` (الملقم/المزود) على الجهاز الذي يقدم الخدمات والموارد لباقي أجهزة الشبكة.",true,"بينما الجهاز المستفيد يُسمى `Client`."],
+          [5,1,"تغطي الشبكة المحلية `(LAN)` مساحة جغرافية واسعة تمتد بين عدة دول وقارات.",false,"`LAN` تغطي مبنى أو مدرسة، بينما `WAN` تمتد بين المدن والدول."],
+          [6,1,"يُستخدم «المودم» `(Modem)` لتحويل الإشارات الرقمية إلى تماثلية والعكس لنقل البيانات عبر خطوط الهاتف.",true,"مشتق من `Modulator-Demodulator`."],
+          [7,1,"يُعد «الموجه» `(Router)` مسؤولاً عن توجيه حزم البيانات واختيار المسار المناسب بين الشبكات المختلفة.",true,"يعمل في طبقة الشبكة باستخدام عناوين `IP`."],
+          [8,1,"في شبكة «الند للند» `(Peer to Peer)` يوجد حاسب خدمة رئيسي مخصص لإدارة كل الصلاحيات.",false,"جميع الأجهزة متساوية الدور وتعمل كخادم وعميل معاً."],
+          [9,1,"تنقل كابلات الألياف البصرية `(Fiber Optic)` البيانات على هيئة نبضات ضوئية بسرعة عالية ومناعة ضد التشويش.",true,"أسرع وأكثر أماناً من الكابلات النحاسية."],
+          [10,1,"يُعد الكابل الثنائي المجدول غير المغلف `(UTP)` أكثر مقاومةً للتداخل الكهرومغناطيسي من المغلف `(STP)`.",false,"العكس صحيح، المغلف `STP` يمتلك غلافاً معدنياً للحماية من التداخل."],
+          [11,1,"في الشكل البنائي «النجمي» `(Star Topology)` إذا تعطل كابل جهاز واحد يتوقف عمل الشبكة بالكامل.",false,"يتعطل ذلك الجهاز فقط، وتتوقف الشبكة فقط إذا تعطل الجهاز المركزي."],
+          [12,1,"يوفر الشكل البنائي «الخيطي/المتداخل» `(Mesh Topology)` أعلى موثوقية لأنه يربط كل جهاز مباشرة بكل الأجهزة الأخرى.",true,"لكنه أعلى تكلفة من حيث الكابلات."],
+          [13,1,"تُستخدم شبكة «الإنترانت» `(Intranet)` لإتاحة خدمات داخلية لموظفي المؤسسة فقط باستخدام تقنيات الإنترنت.",true,"بينما `Extranet` تسمح بوصول محدود لشركاء خارجيين."],
+          [14,1,"يمتلك الإنترنت شخص أو حكومة واحدة تدير جميع خوادمه وتتحكم بمحتواه.",false,"لا توجد جهة أو دولة واحدة تملك الإنترنت بالكامل."],
+          [15,1,"يتكون نموذج `OSI` المرجعي للشبكات من سبع طبقات مرتبة لتنظيم عملية الاتصال وتبادل البيانات.",true,"من الفيزيائية حتى التطبيقات."],
+          [16,1,"يُستخدم بروتوكول `FTP` لنقل صفحات الويب وعرضها في المتصفحات.",false,"`FTP` لنقل الملفات، أما `HTTP` فلصفحات الويب."],
+          [17,1,"يمثل العنوان الفيزيائي `(MAC Address)` عنواناً فريداً دائماً مخزناً داخل بطاقة الشبكة `(NIC)`.",true,"بينما `IP` عنوان منطقي قابل للتغيير."],
+          [18,1,"حصان طروادة `(Trojan)` يظهر للمستخدم كبرنامج مفيد أو عادي لكنه يخفي داخله كوداً تخريبياً أو تجسسياً.",true,"ولا ينسخ نفسه تلقائياً كالديدان."],
+          [19,1,"برامج النسخ الذاتي `(Worms)` قادرة على التكاثر والانتشار تلقائياً عبر الشبكة دون حاجة لملف مضيف.",true,"تستهلك موارد الشبكة وتسبب بطئها."],
+          [20,1,"لتشغيل شبكة محلية بالكيبل يجب توصيل الكوابل وضبط عناوين الأجهزة ثم تفعيل إعدادات المشاركة.",true,"خطوات الجانب العملي لإنشاء شبكة."],
+          [21,2,"من الأغراض الأساسية لشبكات الحاسوب مركزية الإدارة والتنسيق والدعم والتحكم.",true,"تسهّل النسخ الاحتياطي وتوزيع الصلاحيات."],
+          [22,2,"يُطلق مصطلح `Node` (النقطة) على أي جهاز متصل بالشبكة يمتلك عنواناً ويمكنه إرسال واستقبال البيانات.",true,"مثل حاسوب أو طابعة شبكة."],
+          [23,2,"لا توجد أنواع متخصصة من حاسبات الخدمة الرئيسية `(Servers)`، فخادم واحد لا يمكن تخصيصه للملفات أو الطباعة.",false,"هناك خادم للملفات، وآخر للطباعة، والتطبيقات، والبريد، والإنترنت."],
+          [24,2,"تغطي الشبكة الشخصية `(PAN)` نطاقاً ضيقاً جداً حول المستخدم مثل ربط الهاتف بالسماعة عبر البلوتوث.",true,"أصغر الشبكات حسب المساحة."],
+          [25,2,"تقع الشبكة المدنية `(MAN)` من حيث المساحة الجغرافية بين الشبكة المحلية `(LAN)` والشبكة الواسعة `(WAN)`.",true,"تغطي مدينة أو منطقة حضرية."],
+          [26,2,"تُستخدم «مكررات الإشارة» `(Repeaters)` لتقوية الإشارة الضعيفة وإعادة بثها عبر مسافات أطول.",true,"تمنع تلاشي الإشارة في الكوابل."],
+          [27,2,"تربط «البوابة» `(Gateway)` بين شبكات تستخدم بروتوكولات اتصال مختلفة وتقوم بالترجمة بينها.",true,"أكثر تعقيداً من الجسر والمكرر."],
+          [28,2,"لا تعتمد شبكة «الخادم والزبون» `(Client-Server)` على أي خادم لإدارة الملفات والحماية.",false,"بل هي تقوم أساساً على خادم مركزي يدير الموارد والصلاحيات."],
+          [29,2,"الكابل متحد المحور السميك `(THICK)` والرفيع `(THIN)` من أمثلة الكابلات النحاسية المستخدمة في الشبكات.",true,"`Coaxial Cables`."],
+          [30,2,"الموصل `RJ-45` يُستخدم عادةً لإنهاء وربط كابلات الألياف البصرية وليس الكابل الثنائي المجدول.",false,"`RJ-45` يُستخدم مع كابلات `Twisted Pair`."],
+          [31,2,"في الشكل البنائي «الخطي» `(Bus Topology)` تتصل جميع الأجهزة بكابل رئيسي مشترك واحد.",true,"يتطلب نهايتين طرفيتين `(Terminators)`."],
+          [32,2,"يُعد الشكل البنائي «الحلقي» `(Ring Topology)` أكثر تحملاً للأعطال لأنه يضمن استمرار الشبكة لو قُطع الكابل.",false,"في الحلقة المفردة قد يؤدي انقطاع نقطة واحدة لتعطل الشبكة."],
+          [33,2,"يجمع الشكل البنائي «الهجين» `(Hybrid Topology)` بين شكلين بنائيين أو أكثر في شبكة واحدة.",true,"مثل دمج النجمي مع الخطي."],
+          [34,2,"مزود خدمة الإنترنت `(ISP)` هو الشركة التي تمنح المستخدمين والمؤسسات إمكانية الاتصال بالإنترنت.",true,"`Internet Service Provider`."],
+          [35,2,"لا يوجد فرق بين «المتصفح» و«محرك البحث» في شبكة الإنترنت.",false,"المتصفح برنامج لعرض الصفحات، ومحرك البحث موقع للبحث عن المحتوى."],
+          [36,2,"تضم حزمة بروتوكولات `TCP/IP` أربع طبقات فقط مقارنةً بسبع طبقات في نموذج `OSI`.",true,"وهي المعتمدة فعلياً على الإنترنت."],
+          [37,2,"يضمن بروتوكول `TCP` وصول حزم البيانات كاملة وبترتيبها الصحيح إلى الوجهة.",true,"لأنه موثوق ويتحقق من الاستلام."],
+          [38,2,"تُعد أنظمة تشغيل الشبكات `(NOS)` من البرمجيات الاختيارية التي يمكن الاستغناء عنها في الخوادم.",false,"هي من البرمجيات الأساسية لإدارة الشبكة."],
+          [39,2,"يمكن استخدام «المجلدات المشتركة» `(Shared Folders)` لتبادل الملفات بين مستخدمي الشبكة وفق صلاحيات محددة.",true,"أداة عملية لتبادل العمل داخل المؤسسة."],
+          [40,2,"تُعد «الفيروسات» برامج مستقلة لا تحتاج أبداً إلى ملف مضيف أو تدخل المستخدم للانتشار.",false,"الفيروس يرتبط بملف مضيف، بينما الدودة `(Worm)` مستقلة وتنتشر ذاتياً."]
+        ],
+        mcq: [
+          [41,1,"المصطلح الذي يطلق على محطة العمل أو الحاسوب المستفيد من خدمات الخادم هو:",["`Server`","`Client`","`Router`","`Repeater`"],1,"الزبون أو العميل."],
+          [42,1,"أي نوع من الخوادم مسؤول عن تخزين وتوزيع رسائل البريد الإلكتروني داخل الشبكة؟",["خادم الطباعة","خادم الملفات","خادم البريد الإلكتروني","خادم المودم"],2,"يدير المراسلات الداخلية والخارجية."],
+          [43,1,"أي نوع من الشبكات يغطي جامعة أو مبنى واحد أو معمل حاسوب؟",["`WAN`","`LAN`","`MAN`","`PAN`"],1,"الشبكة المحلية `Local Area Network`."],
+          [44,1,"الشبكة التي تربط عدة فروع لشركة في دول وقارات مختلفة هي:",["`PAN`","`LAN`","`MAN`","`WAN`"],3,"الشبكة الواسعة `Wide Area Network`."],
+          [45,1,"الجهاز الذي يقوم بربط شبكتين محليتين متشابهتين وتصفية الحركة حسب عناوين `MAC` هو:",["الجسر `(Bridge)`","المودم `(Modem)`","المكرر `(Repeater)`","بطاقة الصوت"],0,"يربط أجزاء الشبكة المحلية."],
+          [46,1,"معيار الإيثرنت `Ethernet` الشهير في شبكات الحاسوب المحلية يُعرف بالرقم القياسي:",["`IEEE 802.3`","`ISO 9001`","`HTML5`","`IPv2`"],0,"خاص بالشبكات السلكية."],
+          [47,1,"أي من وسائط النقل التالية يعتمد على الضوء لنقل البيانات ويمتاز بأعلى سرعة وأقل تشويش؟",["`UTP`","`THIN Coaxial`","`Fiber Optic`","الخط الهاتفي"],2,"كابلات الألياف البصرية."],
+          [48,1,"الشكل البنائي الذي تتصل فيه جميع الحواسيب بنقطة توصيل مركزية (`Switch` أو `Hub`) هو:",["الخطي `(Bus)`","النجمي `(Star)`","الحلقي `(Ring)`","العشوائي"],1,"الأكثر شيوعاً في المعامل الحديثة."],
+          [49,1,"الشكل البنائي الذي يدمج أكثر من هيكلية (مثل نجمي مع خطي أو حلقي) يُسمى:",["الهجين `(Hybrid)`","المغلق","الفردي","اللاسلكي"],0,"يوفر مرونة للتوسع."],
+          [50,1,"الشبكة التي تشترك فيها المؤسسة مع بعض العملاء أو الموردين الخارجيين عبر صلاحيات محددة هي:",["الإنترانت `Intranet`","الإكسترانت `Extranet`","المستقلة `Standalone`","الخطية"],1,"امتداد آمن للإنترانت."],
+          [51,1,"تُعرف الجهة أو الشركة التي توفر للمشتركين الوصول إلى شبكة الإنترنت باسم:",["`URL`","`ISP`","`FTP`","`LAN`"],1,"مزود خدمة الإنترنت."],
+          [52,1,"أي خدمة من خدمات الإنترنت تُستخدم لعرض صفحات الويب المترابطة بالوسائط المتعددة؟",["`WWW`","`News Groups`","`NIC`","`MAC`"],0,"الشبكة العنكبوتية العالمية."],
+          [53,1,"كم عدد الطبقات في نموذج `OSI` المرجعي للشبكات؟",["4 طبقات","5 طبقات","7 طبقات","9 طبقات"],2,"من الفيزيائية حتى التطبيقات."],
+          [54,1,"أي بروتوكول يُعد مسؤولاً عن تحديد العناوين المنطقية وتوجيه الحزم عبر الشبكات؟",["`IP`","`HTTP`","`FTP`","`SMTP`"],0,"`Internet Protocol`."],
+          [55,1,"البروتوكول المخصص لنقل وتصفح صفحات الويب عبر الإنترنت هو:",["`FTP`","`HTTP`","`IP`","`TCP`"],1,"`HyperText Transfer Protocol`."],
+          [56,1,"أي مما يلي يمثل عنواناً منطقياً `(IP Address)` وليس عنواناً فيزيائياً؟",["`00-1A-2B-3C-4D-5E`","`192.168.1.10`","`RJ-45`","`802.3`"],1,"يتألف IPv4 من أربع خانات عشرية."],
+          [57,1,"تُسمى البطاقة التي تُركّب داخل الحاسوب لربطه بالشبكة السلكية أو اللاسلكية:",["بطاقة الشبكة `(NIC)`","بطاقة الرسوميات","ذاكرة القراءة","اللوحة الأم"],0,"تحتوي على عنوان `MAC`."],
+          [58,1,"أي برمجية خبيثة تقوم بنسخ نفسها وتنتقل تلقائياً عبر الشبكة دون ارتباط بملف مضيف؟",["الدودة `(Worm)`","المتصفح","نظام التشغيل","الجسر"],0,"تستهدف استنزاف الشبكة."],
+          [59,1,"البرنامج الذي يتظاهر بأنه مفيد (كلعبة أو أداة) بينما يخفي وظيفة تخريبية أو تجسسية هو:",["حصان طروادة `(Trojan)`","الموجه","قاموس البيانات","المكرر"],0,"يُخدع المستخدم بتثبيته."],
+          [60,1,"ما الخطوة الأولى العملية عند إعداد شبكة محلية سلكية بين جهازين أو أكثر؟",["مشاركة الملفات قبل أي توصيل","توصيل الأجهزة بالكيبلات وبطاقات الشبكة","تثبيت فيروسات","حذف العناوين"],1,"تبدأ بالربط الفيزيائي ثم الإعدادات البرمجية."],
+          [61,2,"أي نوع مشاركة يسمح لمستخدمي الشبكة بالتعديل والإضافة والحذف داخل المجلد المشترك؟",["`Read only`","`Full sharing`","`Standalone`","`No Access`"],1,"صلاحية المشاركة الكلية."],
+          [62,2,"ما وظيفة حاسب الخدمة الرئيسي للطباعة `(Print Server)`؟",["استضافة صفحات الويب","إدارة وتنظيم طابور مهام الطباعة بين مستخدمي الشبكة","تخزين الرسائل الصوتية","تعديل الإشارات الهاتفية"],1,"يتيح مشاركة طابعة واحدة بفعالية."],
+          [63,2,"الربط اللاسلكي بين الهاتف والحاسوب المحمول عبر البلوتوث لتبادل ملف يُصنف كشبكة:",["`WAN`","`MAN`","`LAN`","`PAN`"],3,"شبكة شخصية قصيرة المدى."],
+          [64,2,"الجهاز الذي يقوّي الإشارة الكهربائية الضعيفة ويعيد بثها لتمديد طول الكابل هو:",["المكرر `(Repeater)`","الجسر `(Bridge)`","الخادم","كابل `UTP`"],0,"لا يقرأ عناوين IP."],
+          [65,2,"ما نوع الشبكة حسب التهيئة الأنسب لمعمل صغير من 4 أجهزة بدون حاجة لخادم مكلف؟",["شبكة الند للند `(Peer to Peer)`","الشبكة الواسعة `(WAN)`","الشبكة المركزية الضخمة","البوابة الدولية"],0,"سهلة الإعداد ومنخفضة التكلفة."],
+          [66,2,"أي نظام توصيل للشبكات الصغيرة يعتمد على تمرير «إشارة أو رمز» `(Token)` داخل حلقة؟",["`Ethernet`","`Token Ring`","`HTTP`","`HTML`"],1,"يمنع التصادم أثناء الإرسال."],
+          [67,2,"أي كابل يتكون من أزواج أسلاك نحاسية مجدولة ومغطاة بغلاف معدني لحمايتها من التشويش؟",["`UTP`","`STP`","`Fiber Optic`","`THIN Coaxial`"],1,"`Shielded Twisted Pair`."],
+          [68,2,"لماذا تُفضَّل الكابلات المجدولة `(Twisted Pair)` في الشبكات المحلية؟",["لأنها تنقل الضوء","لأن جدل الأسلاك يقلل التداخل الكهرومغناطيسي وبسعر منخفض","لأنها تعمل بلا موصلات","لأنها لا تتلف أبداً"],1,"الجدل يقلل التشويش المتبادل."],
+          [69,2,"في أي شكل بنائي تحتاج الشبكة إلى أكبر عدد من الكابلات للربط المباشر بين كل عقدتين؟",["الخطي `(Bus)`","النجمي `(Star)`","الخيطي/المتداخل `(Mesh)`","الحلقي `(Ring)`"],2,"عالي التكلفة لكنه فائق الموثوقية."],
+          [70,2,"أي مما يلي يمثل وسيلة اتصال لاسلكية تُستخدم لربط الشبكات؟",["كابل `STP`","الألياف البصرية","موجات الراديو والميكروويف","الموصل `RJ-45`"],2,"إلى جانب الأشعة تحت الحمراء والأقمار الصناعية."],
+          [71,2,"ما اسم موقع البحث المستخدم للوصول لمعلومات الإنترنت عبر كلمات مفتاحية؟",["محرك البحث `(Search Engine)`","المتصفح `(Browser)`","بروتوكول `FTP`","الخادم"],0,"مثل محركات البحث العالمية."],
+          [72,2,"أي مما يلي يُعد من مساوئ شبكة الإنترنت؟",["سرعة التواصل","الوصول السريع للمعلومات","التعرض للبرمجيات الضارة والمعلومات غير الموثوقة","التعليم عن بُعد"],2,"يتطلب وعياً أمنياً."],
+          [73,2,"الطبقة المسؤولة عن الإرسال الفعلي للبتّات (0 و1) عبر الكوابل أو الموجات في نموذج `OSI` هي:",["التطبيقات","النقل","الفيزيائية `(Physical)`","الجلسة"],2,"الطبقة الأولى (السفلية)."],
+          [74,2,"الطبقة التي يتعامل معها المستخدم وبرامج مثل المتصفح والبريد الإلكتروني مباشرةً في نموذج `OSI` هي:",["التطبيقات `(Application)`","ربط البيانات","الشبكة","الفيزيائية"],0,"الطبقة السابعة (العليا)."],
+          [75,2,"البروتوكول المخصص لرفع وتنزيل ونقل الملفات بين الحاسوب والخادم عبر الإنترنت هو:",["`FTP`","`HTTP`","`IP`","`DNS`"],0,"`File Transfer Protocol`."],
+          [76,2,"أي بروتوكول يعمل مع `IP` لتقسيم البيانات إلى حزم والتأكد من وصولها كاملة ومرتبة؟",["`TCP`","`HTTP`","`FTP`","`POP`"],0,"`Transmission Control Protocol`."],
+          [77,2,"أي عنوان يُسمى «العنوان الفيزيائي» وتحدده الشركة المصنّعة لبطاقة الشبكة؟",["`IP Address`","`MAC Address`","`URL`","`Domain Name`"],1,"ثابت في البطاقة."],
+          [78,2,"لتحسين تشخيص مشاكل انقطاع الاتصال في الشبكة، أول ما يُفحص عملياً هو:",["شراء طابعة جديدة","التحقق من توصيل الكوابل وإعدادات عنوان `IP`","إعادة تسمية النظام","تغيير خلفية الشاشة"],1,"يبدأ الفحص من الطبقة الفيزيائية ثم العناوين."],
+          [79,2,"أي مما يلي يُعد من الاستخدامات العملية لـ «المجلدات المشتركة» في الشبكة المحلية؟",["حذف نظام التشغيل","مشاركة الملفات والتقارير بين الموظفين دون نقل فلاشات","رفع حرارة المعالج","منع الطباعة"],1,"يرفع كفاءة العمل الجماعي."],
+          [80,2,"ماذا يحدث لملف شاركه مستخدم على الشبكة بصلاحية `Read only` عندما يحاول زميل آخر حذفه؟",["يُحذف فوراً","يُمنع الحذف والتعديل ويُسمح بالاطلاع فقط","تُغلق الشبكة كلها","يتحول إلى فيروس"],1,"لحماية البيانات الأصلية."]
+        ],
+        essay: [
+          [81,1,"عرّف شبكة الحاسوب واذكر الأغراض الثلاثة الأساسية لإنشائها.","هي ربط جهازي حاسوب أو أكثر لتبادل المعلومات والموارد. أغراضها: (1) المشاركة في البيانات والمعلومات، (2) المشاركة في الموارد المادية والبرمجيات، (3) مركزية الإدارة والتنسيق والتحكم."],
+          [82,1,"ما الفرق بين `Client` (الزبون) و`Server` (الملقم/المزود) و`Standalone Computer`؟","`Server` جهاز يقدم الخدمات والموارد، `Client` جهاز يطلبها ويستفيد منها، و`Standalone` حاسوب مستقل غير متصل بالشبكة."],
+          [83,1,"اذكر أنواع الشبكات الأربعة حسب المساحة الجغرافية مرتبة من الأصغر إلى الأكبر.","(1) الشبكة الشخصية `PAN`، (2) المحلية `LAN`، (3) المدنية `MAN`، (4) الواسعة `WAN`."],
+          [84,1,"وضّح باختصار وظيفة كل من الأجهزة التالية: `Modem`، `Repeater`، `Router`، `Gateway`.","`Modem`: تحويل الإشارة الرقمية والتماثلية عبر الهاتف. `Repeater`: تقوية الإشارة. `Router`: توجيه الحزم بين الشبكات عبر `IP`. `Gateway`: الربط والترجمة بين شبكات مختلفة البروتوكولات."],
+          [85,1,"قارن بين شبكة «الند للند» `(Peer to Peer)` وشبكة «الخادم والزبون» `(Client-Server)`.","في الند للند تتساوى الأجهزة وتدير مشاركاتها ذاتياً (مناسبة لعدد قليل)، أما الخادم والزبون فتعتمد على خادم مركزي يدير الحماية والصلاحيات والموارد (مناسبة للشبكات الأكبر)."],
+          [86,1,"اذكر ميزة واحدة لكل من: الكابل الثنائي المجدول `Twisted Pair`، وكابل الألياف البصرية `Fiber Optic`.","المجدول: رخيص الثمن وسهل التركيب ومناسب للشبكات المحلية. الألياف البصرية: فائق السرعة وينقل البيانات بالضوء دون تأثر بالتشويش الكهرومغناطيسي."],
+          [87,1,"قارن بين التركيب البنائي «النجمي» `(Star)` و«الخطي» `(Bus)` من حيث الاعتمادية.","في النجمي، تعطل كابل جهاز واحد لا يعطل الشبكة بل يتأثر المركز فقط؛ أما في الخطي فإن انقطاع الكابل الرئيسي يعطل الشبكة بالكامل."],
+          [88,1,"ما الفرق بين الإنترنت والإنترانت `(Intranet)` والإكسترانت `(Extranet)`؟","الإنترنت شبكة عامة عالمية؛ الإنترانت شبكة خاصة داخلية لموظفي المؤسسة فقط؛ الإكسترانت تمنح وصولاً محدوداً لبعض الشركاء والعملاء الخارجيين إلى أجزاء من الإنترانت."],
+          [89,1,"اذكر وظيفة كل من البروتوكولات الأربعة: `IP`، `TCP`، `HTTP`، `FTP`.","`IP`: العنونة المنطقية والتوجيه. `TCP`: تقسيم وضمان وصول الحزم كاملة ومرتبة. `HTTP`: نقل صفحات الويب. `FTP`: نقل الملفات بين الأجهزة والخوادم."],
+          [90,1,"ما الفرق بين حصان طروادة `(Trojan)` والديدان `(Worms)` وفيروسات الحاسوب؟","`Trojan`: برنامج يتنكر كأداة مفيدة لإخفاء ضرر. `Worms`: برامج مستقلة تنسخ نفسها وتنتشر ذاتياً عبر الشبكة. الفيروس: يرتبط بملف مضيف ويُنفّذ عند تشغيله."],
+          [91,2,"ما الفرق بين المشاركة الكلية `(Full sharing)` والمشاركة للقراءة فقط `(Read only)`؟","المشاركة الكلية تتيح الاطلاع والتعديل والإضافة والحذف، بينما القراءة فقط تسمح بعرض وفتح الملف دون تعديله أو حذفه."],
+          [92,2,"اذكر أربعة من أنواع حاسبات الخدمة الرئيسية `(Servers)` مع وظيفة كل نوع.","خادم الملفات (حفظ ومشاركة الملفات)، خادم الطباعة (تنظيم الطباعة المشتركة)، خادم التطبيقات (تشغيل البرامج)، خادم البريد الإلكتروني (إدارة المراسلات)، وخادم الإنترنت."],
+          [93,2,"اشرح الفرق بين الكابل الثنائي المجدول غير المغلف `(UTP)` والمغلف `(STP)`.","`UTP` غير محمي بغلاف معدني فهو أقل تكلفة وأكثر مرونة، أما `STP` فمحاط بغلاف معدني يعزله ويحميه بشكل أفضل من التداخل الكهرومغناطيسي."],
+          [94,2,"ما هو الشكل البنائي «الخيطي/المتداخل» `(Mesh)`؟ وما أبرز ميزة وأبرز عيب فيه؟","شكل يتصل فيه كل جهاز بجميع الأجهزة الأخرى مباشرةً؛ ميزته أعلى موثوقية لأن انقطاع أي رابط لا يوقف الشبكة، وعيبه تكلفته العالية وكثرة الكوابل والمنافذ."],
+          [95,2,"اذكر ثلاث خدمات رئيسية توفرها شبكة الإنترنت مع مثال لوظيفة كل منها.","الشبكة العنكبوتية `WWW` (تصفح المواقع)، البريد الإلكتروني `E-mail` (إرسال الرسائل)، نقل الملفات (رفع وتنزيل البرامج)، وغرف المحادثة والمجموعات الإخبارية."],
+          [96,2,"اشرح الفرق بين «متصفح الإنترنت» و«محرك البحث» واذكر دور مزود الخدمة `(ISP)`.","المتصفح برنامج لعرض صفحات الويب (مثل Chrome)، محرك البحث موقع يساعد في العثور على الصفحات عبر الكلمات المفتاحية، و`ISP` الشركة التي توصل المستخدم بالإنترنت."],
+          [97,2,"رتّب الطبقات السبع لنموذج `OSI` من الطبقة الأولى (السفلية) إلى السابعة (العليا).","(1) الفيزيائية، (2) ربط البيانات، (3) الشبكة، (4) النقل، (5) الجلسة، (6) العرض، (7) التطبيقات."],
+          [98,2,"ما الفرق بين «العنوان المنطقي» `(IP Address)` و«العنوان الفيزيائي» `(MAC Address)`؟","العنوان المنطقي يُعطى برمجياً لتحديد موقع الجهاز داخل الشبكة ويمكن تغييره، أما الفيزيائي فمطبوع/مخزن داخل بطاقة الشبكة من المصنع وفريد لا يتغير."],
+          [99,2,"اذكر أربع احتياجات أو متطلبات أساسية لإنشاء شبكة محلية سلكية صغيرة.","حاسوبان أو أكثر مزودان ببطاقات شبكة `(NIC)`، كابلات توصيل مع موصلات `RJ-45`، جهاز ربط مركزي (`Switch` أو `Hub`)، ونظام تشغيل يدعم الشبكات."],
+          [100,2,"رتّب الخطوات العملية الأربع لإنشاء شبكة ومشاركة ملف داخلها.","(1) توصيل أجهزة الشبكة عبر الكوابل، (2) تحديد عناوين الأجهزة `(IP)`، (3) تغيير وضبط إعدادات المشاركة في النظام، (4) تفعيل المشاركة وتحديد الصلاحيات للمجلد أو الملف المطلوب."]
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       أدوات مساعدة وإدارة الحالة والتخزين المحلي
+       ===================================================================== */
+    const LETTERS = ['أ', 'ب', 'ج', 'د'];
+    const SCOPE_LABELS = {
+      full: 'الاختبار الشامل (100)',
+      model1: 'النموذج الأول (50)',
+      model2: 'النموذج الثاني (50)',
+      objective: 'الموضوعي فقط (80)',
+      tf: 'صواب وخطأ فقط (40)',
+      mcq: 'اختيار من متعدد فقط (40)',
+      essay: 'المقالية فقط (20)',
+      custom: 'إعادة الخاطئة فقط'
+    };
+
+    let currentSubjectId = null;
+    let activeSession = null;
+    let timerHandle = null;
+    let reviewFilter = 'all';
+    let modalConfirmCb = null;
+
+    function getSubject(id) {
+      return SUBJECTS.find(s => s.id === id);
+    }
+
+    function expandQuestions(sub) {
+      const list = [];
+      sub.tf.forEach(t => list.push({ id: t[0], model: t[1], type: 'tf', text: t[2], answer: t[3], exp: t[4] }));
+      sub.mcq.forEach(m => list.push({ id: m[0], model: m[1], type: 'mcq', text: m[2], options: m[3], answer: m[4], exp: m[5] }));
+      sub.essay.forEach(e => list.push({ id: e[0], model: e[1], type: 'essay', text: e[2], modelAnswer: e[3] }));
+      return list;
+    }
+
+    function loadData(subjectId) {
+      const sub = getSubject(subjectId);
+      if (!sub) return null;
+      try {
+        const raw = localStorage.getItem(sub.storageKey);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function saveData(subjectId, data) {
+      const sub = getSubject(subjectId);
+      if (!sub) return;
+      try { localStorage.setItem(sub.storageKey, JSON.stringify(data)); }
+      catch (e) { showToast('تعذر الحفظ محلياً في المتصفح'); }
+    }
+
+    function showView(id) {
+      ['view-portal', 'view-setup', 'view-exam', 'view-result'].forEach(v => {
+        document.getElementById(v).classList.toggle('hidden', v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function stopTimer() {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function openModal(title, msg, cb, okText = 'تأكيد') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-msg').textContent = msg;
+      document.getElementById('modal-ok-btn').textContent = okText;
+      modalConfirmCb = cb;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      modalConfirmCb = null;
+    }
+
+    document.getElementById('modal-ok-btn').addEventListener('click', () => {
+      const cb = modalConfirmCb;
+      closeModal();
+      if (cb) cb();
+    });
+
+    function fmtScore(n) {
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+
+    function fmtDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m === 0 ? `${s} ثانية` : `${m} دقيقة و${s} ثانية`;
+    }
+
+    /* =====================================================================
+       الشاشة 1: البوابة الرئيسية
+       ===================================================================== */
+    function goPortal() {
+      stopTimer();
+      currentSubjectId = null;
+      activeSession = null;
+      renderPortal();
+      showView('view-portal');
+    }
+
+    function renderPortal() {
+      const grid = document.getElementById('subjects-grid');
+      grid.innerHTML = SUBJECTS.map(sub => {
+        const data = loadData(sub.id);
+        let statusHtml = 'الحالة: لم يبدأ بعد';
+        let statusChip = '<span class="chip">جديد</span>';
+        let extraBtns = '';
+
+        if (data && data.activeSession && !data.activeSession.finished) {
+          const s = data.activeSession;
+          const ansCount = countAnswered(s);
+          statusHtml = `جلسة غير مكتملة (${SCOPE_LABELS[s.scope] || s.scope}): أُجيب على ${ansCount} من ${s.qIds.length}`;
+          statusChip = '<span class="chip chip-warn">غير مكتمل</span>';
+          extraBtns += `<button class="btn-warn btn-sm" onclick="resumeSession('${sub.id}')">استئناف الجلسة</button>`;
+        } else if (data && data.lastResult) {
+          const r = data.lastResult;
+          statusHtml = `آخر نتيجة مسجلة: ${fmtScore(r.score)} / ${r.total} (${r.pct}%) — ${r.grade}`;
+          statusChip = '<span class="chip chip-ok">مكتمل</span>';
+          extraBtns += `<button class="btn-soft btn-sm" onclick="viewLastResult('${sub.id}')">مراجعة آخر نتيجة</button>`;
+        }
+
+        if (data && (data.activeSession || data.lastResult)) {
+          extraBtns += `<button class="btn-danger-outline btn-sm" onclick="confirmResetSubject('${sub.id}')">مسح التقدم</button>`;
+        }
+
+        return `
+          <article class="subject-card">
+            <div class="subject-top">
+              <div class="subject-icon">${sub.icon}</div>
+              <div>
+                <h2>${escapeHtml(sub.title)}</h2>
+                <p class="subtitle">${formatRichText(sub.subtitle)}</p>
+              </div>
+            </div>
+            <div class="subject-meta">
+              <span class="chip chip-primary">100 سؤال: نموذجان × 50</span>
+              <span class="chip">40 صح/خطأ • 40 اختياري • 20 مقالي</span>
+              ${statusChip}
+            </div>
+            <div class="subject-status">${escapeHtml(statusHtml)}</div>
+            <div class="subject-actions">
+              <button class="btn-primary" onclick="openSetup('${sub.id}')">إعداد وبدء الاختبار</button>
+              ${extraBtns}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function confirmResetSubject(subjectId) {
+      const sub = getSubject(subjectId);
+      openModal('مسح التقدم', `هل تريد مسح الجلسة والنتيجة المحفوظة لمادة «${sub.title}»؟`, () => {
+        try { localStorage.removeItem(sub.storageKey); } catch (e) {}
+        renderPortal();
+        showToast('تم مسح بيانات المادة');
+      }, 'نعم، مسح');
+    }
+
+    /* =====================================================================
+       الشاشة 2: إعداد الاختبار
+       ===================================================================== */
+    function openSetup(subjectId) {
+      stopTimer();
+      currentSubjectId = subjectId;
+      const sub = getSubject(subjectId);
+      const data = loadData(subjectId) || {};
+
+      document.getElementById('setup-title').textContent = sub.title;
+      document.getElementById('setup-subtitle').textContent = sub.subtitle;
+      document.getElementById('student-name').value = data.studentName || '';
+      document.getElementById('student-group').value = data.studentGroup || '';
+
+      const resumeBtn = document.getElementById('btn-resume-setup');
+      resumeBtn.classList.toggle('hidden', !(data.activeSession && !data.activeSession.finished));
+
+      bindRadioCards();
+      updateSuggestedTimer();
+      showView('view-setup');
+    }
+
+    function bindRadioCards() {
+      document.querySelectorAll('.radio-card input').forEach(input => {
+        input.onchange = () => {
+          input.closest('.radio-grid').querySelectorAll('.radio-card').forEach(c => {
+            c.classList.toggle('selected', c.querySelector('input').checked);
+          });
+          if (input.name === 'scope') updateSuggestedTimer();
+        };
+      });
+    }
+
+    function getSelectedScopeIds(sub, scope) {
+      const all = expandQuestions(sub);
+      if (scope === 'full') return all.map(q => q.id);
+      if (scope === 'model1') return all.filter(q => q.model === 1).map(q => q.id);
+      if (scope === 'model2') return all.filter(q => q.model === 2).map(q => q.id);
+      if (scope === 'objective') return all.filter(q => q.type !== 'essay').map(q => q.id);
+      return all.filter(q => q.type === scope).map(q => q.id);
+    }
+
+    function updateSuggestedTimer() {
+      const sub = getSubject(currentSubjectId);
+      if (!sub) return;
+      const scope = document.querySelector('input[name="scope"]:checked').value;
+      const all = expandQuestions(sub);
+      const ids = getSelectedScopeIds(sub, scope);
+      const secs = ids.reduce((sum, id) => {
+        const q = all.find(x => x.id === id);
+        return sum + (q && q.type === 'essay' ? 120 : 60);
+      }, 0);
+      document.getElementById('opt-timer-mins').value = Math.max(5, Math.round(secs / 60));
+    }
+
+    function toggleTimerInput() {
+      const checked = document.getElementById('opt-timer').checked;
+      document.getElementById('timer-minutes-wrap').classList.toggle('hidden', !checked);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startNewSession(customIds = null, customMode = null) {
+      const sub = getSubject(currentSubjectId);
+      const studentName = document.getElementById('student-name').value.trim();
+      const studentGroup = document.getElementById('student-group').value.trim();
+      const scope = customIds ? 'custom' : document.querySelector('input[name="scope"]:checked').value;
+      const mode = customMode || document.querySelector('input[name="mode"]:checked').value;
+      const useTimer = document.getElementById('opt-timer').checked;
+      const timerMins = Math.max(1, parseInt(document.getElementById('opt-timer-mins').value, 10) || 60);
+      const doShuffle = document.getElementById('opt-shuffle').checked;
+
+      let qIds = customIds ? customIds.slice() : getSelectedScopeIds(sub, scope);
+      if (doShuffle) qIds = shuffle(qIds);
+
+      activeSession = {
+        subjectId: sub.id,
+        studentName,
+        studentGroup,
+        scope,
+        mode,
+        qIds,
+        answers: {},
+        selfGrades: {},
+        flags: {},
+        revealed: {},
+        idx: 0,
+        layout: 'single',
+        timerLeft: (!customIds && useTimer) ? timerMins * 60 : null,
+        elapsed: 0,
+        finished: false,
+        startedAt: Date.now()
+      };
+
+      const data = loadData(sub.id) || {};
+      data.studentName = studentName;
+      data.studentGroup = studentGroup;
+      data.activeSession = activeSession;
+      saveData(sub.id, data);
+
+      openExam();
+    }
+
+    function resumeSavedSession() {
+      resumeSession(currentSubjectId);
+    }
+
+    function resumeSession(subjectId) {
+      const data = loadData(subjectId);
+      if (!data || !data.activeSession) return openSetup(subjectId);
+      currentSubjectId = subjectId;
+      activeSession = data.activeSession;
+      openExam();
+    }
+
+    /* =====================================================================
+       الشاشة 3: أداء الاختبار التفاعلية
+       ===================================================================== */
+    function openExam() {
+      const sub = getSubject(currentSubjectId);
+      document.getElementById('topbar-subject').textContent = sub.short;
+      document.getElementById('topbar-scope').textContent = SCOPE_LABELS[activeSession.scope] || activeSession.scope;
+      document.getElementById('btn-layout-toggle').textContent = activeSession.layout === 'list' ? 'وضع سؤال واحد' : 'عرض القائمة';
+
+      showView('view-exam');
+      startExamTimer();
+      renderExam();
+    }
+
+    function startExamTimer() {
+      stopTimer();
+      const el = document.getElementById('exam-timer');
+      if (activeSession.timerLeft !== null) {
+        el.classList.remove('hidden');
+        updateTimerUI();
+        timerHandle = setInterval(() => {
+          activeSession.elapsed++;
+          activeSession.timerLeft = Math.max(0, activeSession.timerLeft - 1);
+          updateTimerUI();
+          if (activeSession.timerLeft % 5 === 0) persistSession();
+          if (activeSession.timerLeft === 0) {
+            stopTimer();
+            showToast('انتهى الوقت المحدد! جاري تصحيح الاختبار...');
+            finishExam();
+          }
+        }, 1000);
+      } else {
+        el.classList.add('hidden');
+        timerHandle = setInterval(() => { activeSession.elapsed++; }, 1000);
+      }
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('exam-timer');
+      const s = activeSession.timerLeft || 0;
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      el.textContent = `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+      el.classList.toggle('urgent', s <= 300);
+    }
+
+    function persistSession() {
+      const data = loadData(currentSubjectId) || {};
+      data.activeSession = activeSession;
+      saveData(currentSubjectId, data);
+    }
+
+    function countAnswered(session) {
+      return session.qIds.filter(id => {
+        const v = session.answers[id];
+        if (v === undefined || v === null) return false;
+        return typeof v === 'string' ? v.trim().length > 0 : true;
+      }).length;
+    }
+
+    function toggleLayoutMode() {
+      activeSession.layout = activeSession.layout === 'list' ? 'single' : 'list';
+      document.getElementById('btn-layout-toggle').textContent = activeSession.layout === 'list' ? 'وضع سؤال واحد' : 'عرض القائمة';
+      persistSession();
+      renderExam();
+    }
+
+    function toggleMapDrawer() {
+      const body = document.getElementById('q-map-body');
+      const icon = document.getElementById('map-toggle-icon');
+      const collapsed = body.classList.toggle('collapsed');
+      icon.textContent = collapsed ? '◂' : '▾';
+    }
+
+    function typeBadge(type) {
+      if (type === 'tf') return '<span class="chip">صواب وخطأ</span>';
+      if (type === 'mcq') return '<span class="chip">اختيار من متعدد</span>';
+      return '<span class="chip chip-warn">مقالي</span>';
+    }
+
+    function renderExam() {
+      const sub = getSubject(currentSubjectId);
+      const all = expandQuestions(sub);
+      const total = activeSession.qIds.length;
+      const ansCount = countAnswered(activeSession);
+      const pct = total ? Math.round((ansCount / total) * 100) : 0;
+
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `${ansCount} / ${total} (${pct}%)`;
+      document.getElementById('exam-layout').classList.toggle('list-mode', activeSession.layout === 'list');
+
+      const container = document.getElementById('questions-container');
+      if (activeSession.layout === 'list') {
+        container.innerHTML = activeSession.qIds.map((id, i) => {
+          const q = all.find(x => x.id === id);
+          return renderQCard(q, i);
+        }).join('') + `
+          <div style="text-align:center;margin:20px 0;">
+            <button class="btn-secondary" style="min-width:240px;" onclick="confirmFinishExam()">إنهاء وتسليم الاختبار</button>
+          </div>
+        `;
+      } else {
+        activeSession.idx = Math.min(Math.max(activeSession.idx, 0), total - 1);
+        const q = all.find(x => x.id === activeSession.qIds[activeSession.idx]);
+        container.innerHTML = renderQCard(q, activeSession.idx) + `
+          <div class="q-nav-bar">
+            <button class="btn-outline" onclick="moveIdx(-1)" ${activeSession.idx === 0 ? 'disabled' : ''}>← السابق</button>
+            <button class="btn-secondary" onclick="confirmFinishExam()">إنهاء وتسليم</button>
+            <button class="btn-primary" onclick="moveIdx(1)" ${activeSession.idx === total - 1 ? 'disabled' : ''}>التالي →</button>
+          </div>
+        `;
+      }
+
+      renderMap(all);
+    }
+
+    function renderQCard(q) {
+      const ans = activeSession.answers[q.id];
+      const flagged = !!activeSession.flags[q.id];
+      const isPractice = activeSession.mode === 'practice';
+      const showCorrection = isPractice && (q.type !== 'essay' ? ans !== undefined : !!activeSession.revealed[q.id]);
+
+      let bodyHtml = '';
+      let feedbackHtml = '';
+
+      if (q.type === 'tf') {
+        let tCls = 'choice-btn', fCls = 'choice-btn';
+        if (ans === true) tCls += ' selected';
+        if (ans === false) fCls += ' selected';
+        if (showCorrection) {
+          if (q.answer === true) tCls += ' is-correct'; else fCls += ' is-correct';
+          if (ans === true && !q.answer) tCls += ' is-wrong';
+          if (ans === false && q.answer) fCls += ' is-wrong';
+        }
+        bodyHtml = `
+          <div class="tf-grid">
+            <button class="${tCls}" style="justify-content:center;font-weight:800;" onclick="pickAnswer(${q.id}, true)">صواب ✓</button>
+            <button class="${fCls}" style="justify-content:center;font-weight:800;" onclick="pickAnswer(${q.id}, false)">خطأ ✗</button>
+          </div>
+        `;
+        if (showCorrection) {
+          const ok = ans === q.answer;
+          feedbackHtml = `<div class="feedback-box ${ok ? 'feedback-correct' : 'feedback-wrong'}">
+            <strong>${ok ? 'إجابة صحيحة ✓' : 'إجابة خاطئة ✗ — الصحيح: ' + (q.answer ? 'صواب ✓' : 'خطأ ✗')}</strong>
+            ${q.exp ? `<div style="margin-top:4px;">${formatRichText(q.exp)}</div>` : ''}
+          </div>`;
+        }
+      } else if (q.type === 'mcq') {
+        bodyHtml = q.options.map((opt, oi) => {
+          let cls = 'choice-btn';
+          if (ans === oi) cls += ' selected';
+          if (showCorrection) {
+            if (oi === q.answer) cls += ' is-correct';
+            else if (ans === oi && oi !== q.answer) cls += ' is-wrong';
+          }
+          return `<button class="${cls}" onclick="pickAnswer(${q.id}, ${oi})">
+            <span class="choice-letter">${LETTERS[oi]}</span>
+            <span>${formatRichText(opt)}</span>
+          </button>`;
+        }).join('');
+        if (showCorrection) {
+          const ok = ans === q.answer;
+          feedbackHtml = `<div class="feedback-box ${ok ? 'feedback-correct' : 'feedback-wrong'}">
+            <strong>${ok ? 'إجابة صحيحة ✓' : 'إجابة خاطئة ✗ — الصحيح: (' + LETTERS[q.answer] + ')'}</strong>
+            ${q.exp ? `<div style="margin-top:4px;">${formatRichText(q.exp)}</div>` : ''}
+          </div>`;
+        }
+      } else {
+        const sg = activeSession.selfGrades[q.id];
+        bodyHtml = `<textarea class="essay-textarea" placeholder="اكتب إجابتك هنا (اختياري للمقارنة مع الإجابة النموذجية)..." oninput="saveEssay(${q.id}, this.value)">${escapeHtml(ans || '')}</textarea>`;
+        if (isPractice) {
+          bodyHtml += `<button class="btn-soft btn-sm" onclick="toggleReveal(${q.id})">${activeSession.revealed[q.id] ? 'إخفاء الإجابة النموذجية' : 'إظهار الإجابة النموذجية'}</button>`;
+          if (activeSession.revealed[q.id]) {
+            feedbackHtml = `<div class="feedback-box feedback-model">
+              <strong>الإجابة النموذجية:</strong>
+              <div style="margin-top:4px;">${formatRichText(q.modelAnswer)}</div>
+              <div class="self-grade-row">
+                <span style="font-size:0.84rem;font-weight:700;">التقييم الذاتي:</span>
+                <button class="sg-btn ${sg === 1 ? 'active-1' : ''}" onclick="setSelfGrade(${q.id}, 1, false)">صحيح 1/1</button>
+                <button class="sg-btn ${sg === 0.5 ? 'active-05' : ''}" onclick="setSelfGrade(${q.id}, 0.5, false)">جزئي 0.5/1</button>
+                <button class="sg-btn ${sg === 0 ? 'active-0' : ''}" onclick="setSelfGrade(${q.id}, 0, false)">غير صحيح 0/1</button>
+              </div>
+            </div>`;
+          }
+        }
+      }
+
+      return `
+        <article class="q-card" id="q-${q.id}">
+          <div class="q-head">
+            <div class="q-badges">
+              <span class="q-num">سؤال ${q.id}</span>
+              <span class="chip chip-primary">ن${q.model}</span>
+              ${typeBadge(q.type)}
+            </div>
+            <button class="btn-sm ${flagged ? 'btn-warn' : 'btn-outline'}" onclick="toggleFlag(${q.id})">
+              ${flagged ? 'مُعلَّم ★' : 'تعليم للمراجعة ☆'}
+            </button>
+          </div>
+          <p class="q-text">${formatRichText(q.text)}</p>
+          ${bodyHtml}
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderMap(all) {
+      const grid = document.getElementById('q-map-grid');
+      const isPractice = activeSession.mode === 'practice';
+      grid.innerHTML = activeSession.qIds.map((id, i) => {
+        const q = all.find(x => x.id === id);
+        const ans = activeSession.answers[id];
+        const hasAns = ans !== undefined && ans !== null && (typeof ans !== 'string' || ans.trim().length > 0);
+        let cls = 'map-btn';
+        if (isPractice && q.type !== 'essay' && hasAns) cls += ans === q.answer ? ' correct' : ' wrong';
+        else if (isPractice && q.type === 'essay' && activeSession.selfGrades[id] !== undefined) {
+          const sg = activeSession.selfGrades[id];
+          cls += sg === 1 ? ' correct' : sg === 0.5 ? ' partial' : ' wrong';
+        }
+        else if (activeSession.flags[id]) cls += ' flagged';
+        else if (hasAns) cls += ' answered';
+        if (activeSession.layout === 'single' && i === activeSession.idx) cls += ' current';
+        return `<button class="${cls}" onclick="jumpTo(${i}, ${id})">${id}</button>`;
+      }).join('');
+    }
+
+    function pickAnswer(id, val) {
+      activeSession.answers[id] = val;
+      persistSession();
+      renderExam();
+    }
+
+    function saveEssay(id, val) {
+      activeSession.answers[id] = val;
+      persistSession();
+      const total = activeSession.qIds.length;
+      const ansCount = countAnswered(activeSession);
+      const pct = total ? Math.round((ansCount / total) * 100) : 0;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('progress-text').textContent = `${ansCount} / ${total} (${pct}%)`;
+      renderMap(expandQuestions(getSubject(currentSubjectId)));
+    }
+
+    function toggleReveal(id) {
+      activeSession.revealed[id] = !activeSession.revealed[id];
+      persistSession();
+      renderExam();
+    }
+
+    function toggleFlag(id) {
+      activeSession.flags[id] = !activeSession.flags[id];
+      persistSession();
+      renderExam();
+    }
+
+    function moveIdx(delta) {
+      const next = activeSession.idx + delta;
+      if (next >= 0 && next < activeSession.qIds.length) {
+        activeSession.idx = next;
+        persistSession();
+        renderExam();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpTo(i, id) {
+      activeSession.idx = i;
+      if (activeSession.layout === 'list') {
+        const el = document.getElementById(`q-${id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        persistSession();
+        renderExam();
+      }
+    }
+
+    function confirmFinishExam() {
+      const total = activeSession.qIds.length;
+      const unanswered = total - countAnswered(activeSession);
+      const msg = unanswered > 0
+        ? `لديك ${unanswered} سؤالاً بدون إجابة من أصل ${total}. هل تريد تسليم الاختبار وعرض النتيجة الآن؟`
+        : `أجبت على جميع الأسئلة (${total}). هل تريد تسليم الاختبار وعرض النتيجة؟`;
+      openModal('إنهاء وتسليم الاختبار', msg, finishExam, 'تسليم الاختبار');
+    }
+
+    /* =====================================================================
+       الشاشة 4: التصحيح والنتائج والمراجعة والطباعة
+       ===================================================================== */
+    function computeResult(sub, session) {
+      const all = expandQuestions(sub);
+      let tfScore = 0, tfTotal = 0, mcqScore = 0, mcqTotal = 0, essayScore = 0, essayTotal = 0, essayUngraded = 0;
+      const wrongIds = [];
+
+      session.qIds.forEach(id => {
+        const q = all.find(x => x.id === id);
+        const ans = session.answers[id];
+        if (q.type === 'tf') {
+          tfTotal++;
+          if (ans === q.answer) tfScore++; else wrongIds.push(id);
+        } else if (q.type === 'mcq') {
+          mcqTotal++;
+          if (ans === q.answer) mcqScore++; else wrongIds.push(id);
+        } else {
+          essayTotal++;
+          const sg = session.selfGrades[id];
+          if (sg === undefined || sg === null) essayUngraded++;
+          else { essayScore += sg; if (sg < 1) wrongIds.push(id); }
+        }
+      });
+
+      const total = session.qIds.length;
+      const score = tfScore + mcqScore + essayScore;
+      const pct = total ? Math.round((score / total) * 100) : 0;
+
+      let grade = 'يحتاج مراجعة', color = '#dc2626';
+      if (pct >= 90) { grade = 'ممتاز'; color = '#16a34a'; }
+      else if (pct >= 80) { grade = 'جيد جداً'; color = '#168fa1'; }
+      else if (pct >= 70) { grade = 'جيد'; color = '#0284c7'; }
+      else if (pct >= 60) { grade = 'مقبول'; color = '#d97706'; }
+
+      return {
+        tfScore, tfTotal, mcqScore, mcqTotal, essayScore, essayTotal, essayUngraded,
+        score, total, pct, grade, color, wrongIds,
+        finishedAt: session.finishedAt || new Date().toLocaleString('ar-LY'),
+        elapsed: session.elapsed || 0
+      };
+    }
+
+    function finishExam() {
+      stopTimer();
+      const sub = getSubject(currentSubjectId);
+      activeSession.finished = true;
+      activeSession.finishedAt = new Date().toLocaleString('ar-LY');
+      const res = computeResult(sub, activeSession);
+
+      const data = loadData(currentSubjectId) || {};
+      data.activeSession = null;
+      data.lastSession = activeSession;
+      data.lastResult = res;
+      saveData(currentSubjectId, data);
+
+      reviewFilter = 'all';
+      renderResults();
+      showView('view-result');
+    }
+
+    function viewLastResult(subjectId) {
+      const data = loadData(subjectId);
+      if (!data || !data.lastSession) return openSetup(subjectId);
+      currentSubjectId = subjectId;
+      activeSession = data.lastSession;
+      reviewFilter = 'all';
+      renderResults();
+      showView('view-result');
+    }
+
+    function setSelfGrade(id, val, inResult) {
+      activeSession.selfGrades[id] = val;
+      if (inResult) {
+        const sub = getSubject(currentSubjectId);
+        const data = loadData(currentSubjectId) || {};
+        data.lastSession = activeSession;
+        data.lastResult = computeResult(sub, activeSession);
+        saveData(currentSubjectId, data);
+        renderResults();
+      } else {
+        persistSession();
+        renderExam();
+      }
+    }
+
+    function renderResults() {
+      const sub = getSubject(currentSubjectId);
+      const r = computeResult(sub, activeSession);
+      const circ = 2 * Math.PI * 60;
+      const offset = circ - (r.pct / 100) * circ;
+
+      document.getElementById('print-date').textContent = `التاريخ: ${r.finishedAt}`;
+      document.getElementById('result-hero').innerHTML = `
+        <div class="ring-box">
+          <svg width="148" height="148" viewBox="0 0 148 148" style="transform:rotate(-90deg);">
+            <circle cx="74" cy="74" r="60" fill="none" stroke="#e4eef0" stroke-width="12"/>
+            <circle cx="74" cy="74" r="60" fill="none" stroke="${r.color}" stroke-width="12" stroke-linecap="round"
+              stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset 0.7s ease;"/>
+          </svg>
+          <div class="ring-label">
+            <div class="ring-pct">${r.pct}%</div>
+            <div class="ring-grade" style="color:${r.color}">${r.grade}</div>
+          </div>
+        </div>
+        <div>
+          <h2 style="margin:0 0 6px;color:var(--secondary);font-size:1.38rem;">${escapeHtml(sub.title)}</h2>
+          <div style="font-size:1.15rem;font-weight:800;color:var(--primary-dark);">الدرجة النهائية: ${fmtScore(r.score)} من ${r.total}</div>
+          <div class="result-meta-grid">
+            ${activeSession.studentName ? `<span><strong>الطالب:</strong> ${escapeHtml(activeSession.studentName)}</span>` : ''}
+            ${activeSession.studentGroup ? `<span><strong>الشعبة:</strong> ${escapeHtml(activeSession.studentGroup)}</span>` : ''}
+            <span><strong>النطاق:</strong> ${SCOPE_LABELS[activeSession.scope] || activeSession.scope}</span>
+            <span><strong>المدة:</strong> ${fmtDuration(r.elapsed)}</span>
+            <span><strong>التاريخ:</strong> ${escapeHtml(r.finishedAt)}</span>
+          </div>
+          ${r.essayUngraded > 0 ? `<div style="margin-top:10px;color:#b45309;background:var(--warn-bg);padding:6px 12px;border-radius:8px;font-size:0.86rem;font-weight:700;">ملاحظة: لديك ${r.essayUngraded} أسئلة مقالية لم تُقيّم ذاتياً بعد.</div>` : ''}
+        </div>
+      `;
+
+      const b = [];
+      if (r.tfTotal > 0) b.push(`<div class="stat-card"><span>صواب وخطأ</span><strong>${r.tfScore} / ${r.tfTotal}</strong></div>`);
+      if (r.mcqTotal > 0) b.push(`<div class="stat-card"><span>اختيار من متعدد</span><strong>${r.mcqScore} / ${r.mcqTotal}</strong></div>`);
+      if (r.essayTotal > 0) b.push(`<div class="stat-card"><span>المقالية (تقييم ذاتي)</span><strong>${fmtScore(r.essayScore)} / ${r.essayTotal}</strong></div>`);
+      document.getElementById('breakdown-grid').innerHTML = b.join('');
+
+      document.getElementById('btn-retry-wrong').disabled = r.wrongIds.length === 0;
+
+      const filters = [
+        ['all', 'الكل'], ['correct', 'الصحيحة'], ['wrong', 'الخاطئة'],
+        ['flagged', 'المُعلَّمة'], ['unanswered', 'غير المُجابة'], ['essay', 'المقالية']
+      ];
+      document.getElementById('review-filters').innerHTML = filters.map(([k, l]) =>
+        `<button class="filter-pill ${reviewFilter === k ? 'active' : ''}" onclick="setFilter('${k}')">${l}</button>`
+      ).join('');
+
+      const all = expandQuestions(sub);
+      const html = activeSession.qIds.map(id => {
+        const q = all.find(x => x.id === id);
+        const ans = activeSession.answers[id];
+        const hasAns = ans !== undefined && ans !== null && (typeof ans !== 'string' || ans.trim().length > 0);
+        const isOk = q.type === 'essay' ? activeSession.selfGrades[id] === 1 : ans === q.answer;
+        const isBad = q.type === 'essay' ? (activeSession.selfGrades[id] !== undefined && activeSession.selfGrades[id] < 1) : (hasAns && ans !== q.answer);
+
+        if (reviewFilter === 'correct' && !isOk) return '';
+        if (reviewFilter === 'wrong' && !isBad) return '';
+        if (reviewFilter === 'flagged' && !activeSession.flags[id]) return '';
+        if (reviewFilter === 'unanswered' && hasAns) return '';
+        if (reviewFilter === 'essay' && q.type !== 'essay') return '';
+
+        let detail = '';
+        if (q.type === 'tf') {
+          detail = `<div class="feedback-box ${isOk ? 'feedback-correct' : 'feedback-wrong'}">
+            <strong>إجابتك:</strong> ${ans === true ? 'صواب ✓' : ans === false ? 'خطأ ✗' : 'لم يُجب'} |
+            <strong>الصحيحة:</strong> ${q.answer ? 'صواب ✓' : 'خطأ ✗'}
+            ${q.exp ? `<div style="margin-top:4px;">${formatRichText(q.exp)}</div>` : ''}
+          </div>`;
+        } else if (q.type === 'mcq') {
+          detail = `<div class="feedback-box ${isOk ? 'feedback-correct' : 'feedback-wrong'}">
+            <div><strong>إجابتك:</strong> ${ans !== undefined ? '(' + LETTERS[ans] + ') ' + formatRichText(q.options[ans]) : 'لم يُجب'}</div>
+            <div><strong>الصحيحة:</strong> (${LETTERS[q.answer]}) ${formatRichText(q.options[q.answer])}</div>
+            ${q.exp ? `<div style="margin-top:4px;">${formatRichText(q.exp)}</div>` : ''}
+          </div>`;
+        } else {
+          const sg = activeSession.selfGrades[id];
+          detail = `
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;">
+              <strong>إجابتك:</strong> ${hasAns ? escapeHtml(ans) : '<em style="color:var(--muted)">بدون إجابة</em>'}
+            </div>
+            <div class="feedback-box feedback-model">
+              <strong>الإجابة النموذجية:</strong> ${formatRichText(q.modelAnswer)}
+              <div class="self-grade-row">
+                <span style="font-size:0.83rem;font-weight:700;">التقييم الذاتي:</span>
+                <button class="sg-btn ${sg === 1 ? 'active-1' : ''}" onclick="setSelfGrade(${q.id}, 1, true)">صحيح 1/1</button>
+                <button class="sg-btn ${sg === 0.5 ? 'active-05' : ''}" onclick="setSelfGrade(${q.id}, 0.5, true)">جزئي 0.5/1</button>
+                <button class="sg-btn ${sg === 0 ? 'active-0' : ''}" onclick="setSelfGrade(${q.id}, 0, true)">غير صحيح 0/1</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `<article class="q-card">
+          <div class="q-head">
+            <div class="q-badges">
+              <span class="q-num">سؤال ${q.id}</span>
+              <span class="chip chip-primary">ن${q.model}</span>
+              ${typeBadge(q.type)}
+            </div>
+            ${activeSession.flags[id] ? '<span class="chip chip-warn">مُعلَّم ★</span>' : ''}
+          </div>
+          <p class="q-text" style="margin-bottom:10px;">${formatRichText(q.text)}</p>
+          ${detail}
+        </article>`;
+      }).join('');
+
+      document.getElementById('review-list').innerHTML = html || '<div class="panel" style="text-align:center;color:var(--muted);">لا توجد أسئلة ضمن هذا الفلتر.</div>';
+    }
+
+    function setFilter(f) { reviewFilter = f; renderResults(); }
+
+    function retryWrongOnly() {
+      const sub = getSubject(currentSubjectId);
+      const r = computeResult(sub, activeSession);
+      if (r.wrongIds.length === 0) return;
+      document.getElementById('student-name').value = activeSession.studentName || '';
+      document.getElementById('student-group').value = activeSession.studentGroup || '';
+      startNewSession(r.wrongIds, 'practice');
+    }
+
+    function copySummary() {
+      const sub = getSubject(currentSubjectId);
+      const r = computeResult(sub, activeSession);
+      const text = [
+        'معهد درة الخليج المتوسط',
+        `نتيجة مراجعة: ${sub.title}`,
+        activeSession.studentName ? `الطالب: ${activeSession.studentName}` : null,
+        activeSession.studentGroup ? `الشعبة: ${activeSession.studentGroup}` : null,
+        `النطاق: ${SCOPE_LABELS[activeSession.scope] || activeSession.scope}`,
+        `النتيجة: ${fmtScore(r.score)} / ${r.total} (${r.pct}%) — ${r.grade}`,
+        r.tfTotal ? `• صواب وخطأ: ${r.tfScore}/${r.tfTotal}` : null,
+        r.mcqTotal ? `• اختيار من متعدد: ${r.mcqScore}/${r.mcqTotal}` : null,
+        r.essayTotal ? `• المقالية: ${fmtScore(r.essayScore)}/${r.essayTotal}` : null,
+        `المدة: ${fmtDuration(r.elapsed)}`,
+        `التاريخ: ${r.finishedAt}`
+      ].filter(Boolean).join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ ملخص النتيجة — جاهز للإرسال على واتساب');
+      } catch (e) {
+        showToast('تعذّر النسخ التلقائي');
+      }
+      document.body.removeChild(ta);
+    }
+
+    renderPortal();
+  </script>
+</body>
+</html>
